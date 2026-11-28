@@ -1,0 +1,3349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>L'Aube Intérieure - Profils @Pseudo, Chat Multimédia & Appels</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #060913;
+            font-family: var(--font-sans);
+            color: #f8fafc;
+        }
+
+        .font-poetic {
+            font-family: var(--font-serif);
+        }
+
+        #nightCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+            touch-action: none;
+        }
+
+        .glass-panel {
+            background: rgba(13, 20, 38, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-btn {
+            background: rgba(30, 41, 59, 0.68);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-btn:hover:not(:disabled) {
+            background: rgba(251, 191, 36, 0.22);
+            border-color: rgba(251, 191, 36, 0.72);
+            transform: translateY(-1px);
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
+        }
+
+        .glass-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .glass-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .hub-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(251, 191, 36, 0.24);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hub-card:hover {
+            transform: translateY(-4px);
+            background: rgba(30, 41, 59, 0.88);
+            border-color: rgba(251, 191, 36, 0.75);
+            box-shadow: 0 16px 38px rgba(251, 191, 36, 0.2);
+        }
+
+        .pill-active {
+            background: rgba(251, 191, 36, 0.28) !important;
+            color: #fef3c7 !important;
+            border-color: rgba(251, 191, 36, 0.78) !important;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
+        }
+
+        .suggestion-pill {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(251, 191, 36, 0.24);
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-pill:hover {
+            background: rgba(251, 191, 36, 0.22);
+            border-color: rgba(251, 191, 36, 0.65);
+            transform: translateY(-1px);
+        }
+
+        .msg-bubble-ai {
+            background: rgba(30, 41, 59, 0.84);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-bottom-left-radius: 0.35rem;
+        }
+
+        .msg-bubble-mine {
+            background: rgba(251, 191, 36, 0.2);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-bottom-right-radius: 0.35rem;
+        }
+
+        .msg-bubble-other {
+            background: rgba(244, 114, 182, 0.2);
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            border-bottom-left-radius: 0.35rem;
+        }
+
+        .coach-feedback-box {
+            background: rgba(244, 114, 182, 0.16);
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            border-left: 3px solid #f472b6;
+        }
+
+        .tension-alert-box {
+            background: rgba(251, 113, 133, 0.18);
+            border: 1px solid rgba(251, 113, 133, 0.52);
+        }
+
+        .room-badge-box {
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.36);
+        }
+
+        .poetic-input {
+            background: rgba(9, 14, 28, 0.84);
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            color: #fef3c7;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .poetic-input:focus {
+            outline: none;
+            border-color: rgba(251, 191, 36, 0.88);
+            box-shadow: 0 0 16px rgba(251, 191, 36, 0.22);
+        }
+
+        .poetic-input::placeholder {
+            color: rgba(203, 213, 225, 0.46);
+            font-style: italic;
+        }
+
+        .serenity-fill {
+            transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.75s ease;
+        }
+
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(251, 191, 36, 0.32);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Ciel étoilé, brumes apaisables, lanterne / double flamme entrelacée -->
+    <canvas id="nightCanvas"></canvas>
+
+    <!-- ===================================================== -->
+    <!-- ÉCRAN D'ACCUEIL EN 3 UNIVERS + PROFIL @NOM_UTILISATEUR -->
+    <!-- ===================================================== -->
+    <div id="welcomeOverlay" class="fixed inset-0 z-30 flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto bg-[#060913]/85 backdrop-blur-md transition-opacity duration-500">
+        <div class="max-w-5xl w-full my-auto space-y-4 text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-amber-400/20 border border-amber-300/45 flex items-center justify-center shadow-[0_0_40px_rgba(251,191,36,0.45)] animate-pulse">
+                <div class="w-5 h-5 rounded-full bg-amber-200 shadow-[0_0_20px_#fde68a]"></div>
+            </div>
+
+            <div class="space-y-1">
+                <h1 class="font-poetic text-4xl sm:text-5xl font-semibold tracking-wide text-amber-100">
+                    L'Aube Intérieure
+                </h1>
+                <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed font-light">
+                    Sanctuaire nocturne apaisant, atelier d'approche amoureuse et espace commun par <span class="text-amber-200 font-medium">@nom_utilisateur</span> avec chat multimédia et appels audio/vidéo.
+                </p>
+            </div>
+
+            <!-- Carte Profil rapide sur l'accueil -->
+            <div class="max-w-xl mx-auto glass-panel rounded-2xl p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-left">
+                <div class="flex items-center gap-2.5 w-full sm:w-auto flex-grow">
+                    <span id="welcomeAvatarDisplay" class="w-10 h-10 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-lg shrink-0">🌙</span>
+                    <div class="flex-grow min-w-0">
+                        <div class="text-[10px] uppercase tracking-wider text-amber-300/85">Mon identité publique (style Instagram)</div>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <input id="welcomeNameInput" type="text" maxlength="24" placeholder="Prénom..."
+                                class="bg-slate-950/60 border border-white/10 rounded-lg px-2 py-1 text-xs text-amber-100 w-28 focus:outline-none focus:border-amber-300/70">
+                            <input id="welcomeHandleInput" type="text" maxlength="24" placeholder="@pseudo..."
+                                class="bg-slate-950/60 border border-amber-300/25 rounded-lg px-2 py-1 text-xs font-mono text-amber-200 flex-grow min-w-0 focus:outline-none focus:border-amber-300/80">
+                        </div>
+                    </div>
+                </div>
+                <span id="welcomeSavedBadge" class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 shrink-0">
+                    ✓ Profil actif
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left pt-1">
+                <!-- Univers 1 -->
+                <button type="button" data-select-universe="confession" class="hub-card rounded-3xl p-5 flex flex-col justify-between space-y-4 cursor-pointer group">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl">🕯️</span>
+                            <span class="text-[11px] uppercase tracking-widest text-amber-300/90 border border-amber-300/30 px-2.5 py-0.5 rounded-full">1. Écoute & Sérénité</span>
+                        </div>
+                        <h2 class="font-poetic text-2xl font-semibold text-amber-100 group-hover:text-amber-200">
+                            Confession & Apaisement
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300/90 font-light leading-relaxed">
+                            Confie tes peines selon ton humeur pour recevoir douceur et solutions concrètes, ou réconforte 6 âmes nocturnes et libère tes pensées lourdes en étoiles.
+                        </p>
+                    </div>
+                    <div class="text-xs font-medium text-amber-200 flex items-center space-x-1 pt-1">
+                        <span>Entrer dans la confession</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </button>
+
+                <!-- Univers 2 -->
+                <button type="button" data-select-universe="seduction" class="hub-card rounded-3xl p-5 flex flex-col justify-between space-y-4 cursor-pointer group">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl">🌹</span>
+                            <span class="text-[11px] uppercase tracking-widest text-rose-300/90 border border-rose-300/35 px-2.5 py-0.5 rounded-full">2. Charme & Élan</span>
+                        </div>
+                        <h2 class="font-poetic text-2xl font-semibold text-amber-100 group-hover:text-rose-200">
+                            L'Art d'Aborder & Charmer
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300/90 font-light leading-relaxed">
+                            Conseils & règles selon ton profil (Homme ou Femme) et jeu de rôle par scénario avec note sur 10, analyse détaillée, rectification et phrase idéale.
+                        </p>
+                    </div>
+                    <div class="text-xs font-medium text-rose-200 flex items-center space-x-1 pt-1">
+                        <span>Ouvrir l'atelier du charme</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </button>
+
+                <!-- Univers 3 -->
+                <button type="button" data-select-universe="commun" class="hub-card rounded-3xl p-5 flex flex-col justify-between space-y-4 cursor-pointer group">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl">💞</span>
+                            <span class="text-[11px] uppercase tracking-widest text-amber-200/90 border border-amber-300/35 px-2.5 py-0.5 rounded-full">3. @Pseudo & Appels</span>
+                        </div>
+                        <h2 class="font-poetic text-2xl font-semibold text-amber-100 group-hover:text-amber-200">
+                            Espace Commun @Pseudo
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300/90 font-light leading-relaxed">
+                            Connecte-toi via <span class="text-amber-200">@nom_utilisateur</span> pour accéder à votre interface commune : textes, emojis, vocaux, vidéos, appels audio & vidéo en direct.
+                        </p>
+                    </div>
+                    <div class="text-xs font-medium text-amber-200 flex items-center space-x-1 pt-1">
+                        <span>Ouvrir l'espace commun</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- INTERFACE PRINCIPALE INTERACTIVE                      -->
+    <!-- ===================================================== -->
+    <div id="uiLayer" class="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-2 sm:p-4 opacity-0 transition-opacity duration-500">
+
+        <!-- Barre supérieure rapide -->
+        <header class="flex items-center justify-between gap-1.5 sm:gap-2 w-full shrink-0">
+            <button type="button" id="backHomeBtn" class="glass-btn px-2.5 sm:px-3 py-2 rounded-full flex items-center space-x-1 text-xs font-medium text-amber-100 pointer-events-auto cursor-pointer shrink-0">
+                <span>←</span>
+                <span class="hidden sm:inline">Accueil</span>
+            </button>
+
+            <nav aria-label="Univers" class="glass-panel p-1 rounded-full flex items-center pointer-events-auto overflow-x-auto custom-scroll max-w-[54vw] sm:max-w-none">
+                <button type="button" data-nav-universe="confession" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-slate-300 hover:text-amber-100 whitespace-nowrap cursor-pointer">
+                    🕯️ Confession
+                </button>
+                <button type="button" data-nav-universe="seduction" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-slate-300 hover:text-amber-100 whitespace-nowrap cursor-pointer">
+                    🌹 Charme
+                </button>
+                <button type="button" data-nav-universe="commun" class="nav-tab px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-slate-300 hover:text-amber-100 whitespace-nowrap cursor-pointer">
+                    💞 Espace @Pseudo
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-1.5 pointer-events-auto shrink-0">
+                <button type="button" id="openProfileModalBtn" class="glass-btn px-2.5 sm:px-3 py-2 rounded-full flex items-center space-x-1 text-xs font-medium text-amber-100 cursor-pointer" title="Mon Profil @nom_utilisateur">
+                    <span id="headerProfileEmoji">👤</span>
+                    <span id="headerProfileHandle" class="hidden md:inline font-mono text-[11px]">@mon_profil</span>
+                </button>
+
+                <button type="button" id="openMemoryModalBtn" class="glass-btn px-2.5 sm:px-3 py-2 rounded-full flex items-center space-x-1 text-xs font-medium text-amber-100 cursor-pointer" title="Mémoire Intégrée & Profil">
+                    <span>🧠</span>
+                    <span class="hidden lg:inline">Mémoire</span>
+                    <span id="memoryCountBadge" class="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-400/25 text-amber-100">0</span>
+                </button>
+
+                <button type="button" id="openReleaseModalBtn" class="glass-btn px-2.5 sm:px-3 py-2 rounded-full flex items-center space-x-1 text-xs font-medium text-amber-100 cursor-pointer" title="Libérer une pensée en étoile">
+                    <span>✨</span>
+                </button>
+
+                <button type="button" id="audioToggleBtn" aria-label="Activer ou couper le son" class="glass-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-amber-100 cursor-pointer" title="Ambiance sonore Fa majeur 9 & carillons">
+                    <svg id="iconSoundOn" class="w-4 h-4 sm:w-5 sm:h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                    </svg>
+                    <svg id="iconSoundOff" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Zone Principale -->
+        <main class="w-full max-w-3xl mx-auto flex flex-col justify-end flex-grow overflow-hidden pt-2">
+            <section id="mainCard" class="glass-panel rounded-3xl p-3 sm:p-5 pointer-events-auto max-h-[86vh] flex flex-col">
+
+                <!-- En-tête de l'espace actif -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/10 shrink-0">
+                    <div class="flex items-center space-x-2 min-w-0">
+                        <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_10px_#fde68a] shrink-0"></span>
+                        <h2 id="activeTitle" class="font-poetic text-xl sm:text-2xl font-semibold text-amber-100 truncate">Confession & Apaisement</h2>
+                        <span id="activeBadge" class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800/80 text-amber-200/90 border border-amber-300/20 shrink-0">
+                            Douceur & Solutions
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span id="meterLabel" class="text-[11px] text-slate-300/85">Apaisement</span>
+                            <div class="w-16 sm:w-24 h-2 bg-slate-900/90 rounded-full overflow-hidden border border-white/10">
+                                <div id="meterBar" class="serenity-fill h-full w-[30%] bg-amber-300 rounded-full shadow-[0_0_8px_#fde68a]"></div>
+                            </div>
+                            <span id="meterPercent" class="text-[11px] font-medium text-amber-200/90 w-8 text-right">30%</span>
+                        </div>
+
+                        <button type="button" id="contextActionBtn" class="hidden text-xs text-amber-100 hover:text-amber-200 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 transition-colors cursor-pointer">
+                            Autre âme ↻
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- CONTRÔLES UNIVERS 1 : CONFESSION & APAISEMENT       -->
+                <!-- ================================================= -->
+                <div id="confessionControls" class="mb-2.5 pb-2 border-b border-white/10 space-y-2 shrink-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] text-slate-300/85">Humeur de ton cœur :</span>
+                        <div class="flex items-center bg-slate-900/75 p-0.5 rounded-full border border-white/10">
+                            <button type="button" id="subModeSelfBtn" class="px-2.5 py-1 rounded-full text-[11px] font-medium pill-active border border-transparent cursor-pointer">Me confier</button>
+                            <button type="button" id="subModeGuardianBtn" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 border border-transparent cursor-pointer">Écouter une âme</button>
+                        </div>
+                    </div>
+                    <div id="moodSelector" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-0.5"></div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- CONTRÔLES UNIVERS 2 : L'ART D'ABORDER & CHARMER     -->
+                <!-- ================================================= -->
+                <div id="seductionControls" class="hidden mb-2.5 pb-2 border-b border-white/10 space-y-2 shrink-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] text-slate-300/85">Profil :</span>
+                            <button type="button" id="genderMaleBtn" class="px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/15 pill-active cursor-pointer">👨 Homme</button>
+                            <button type="button" id="genderFemaleBtn" class="px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-slate-300 cursor-pointer">👩 Femme</button>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="sedModeAdviceBtn" class="px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/15 pill-active cursor-pointer">📖 Conseils & Règles</button>
+                            <button type="button" id="sedModeRoleplayBtn" class="px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-slate-300 cursor-pointer">🎭 Jeu de rôle</button>
+                        </div>
+                    </div>
+
+                    <div id="seductionGuideCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto custom-scroll pr-0.5"></div>
+
+                    <div id="seductionScenarioBar" class="hidden flex items-center gap-1.5 overflow-x-auto custom-scroll pb-0.5">
+                        <span class="text-[11px] text-slate-300/85 shrink-0">Scénario :</span>
+                        <div id="seductionScenarioList" class="flex items-center gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- CONTRÔLES UNIVERS 3 : ESPACE COMMUN @NOM_UTILISATEUR-->
+                <!-- ================================================= -->
+                <div id="communControls" class="hidden mb-2 pb-2 border-b border-white/10 space-y-2 shrink-0">
+                    <div class="flex items-center justify-between gap-2 overflow-x-auto custom-scroll pb-0.5">
+                        <span class="text-[11px] text-slate-300/85 shrink-0">Ambiance :</span>
+                        <div id="coupleMoodBar" class="flex items-center gap-1"></div>
+                    </div>
+
+                    <div id="coupleTensionAlert" class="hidden tension-alert-box px-3 py-1.5 rounded-xl text-xs text-rose-100 flex items-center justify-between gap-2">
+                        <span id="coupleTensionText">🌧️ Tensions détectées : prenons un instant pour apaiser le dialogue.</span>
+                        <button type="button" id="resolveConflictQuickBtn" class="px-2.5 py-1 rounded-full bg-rose-400/35 hover:bg-rose-400/50 text-rose-100 text-[11px] font-medium shrink-0 cursor-pointer">
+                            Apaiser
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                        <button type="button" data-commun-tab="discussion" class="commun-subtab suggestion-pill px-2 py-1.5 rounded-xl text-[11px] text-amber-100 text-center pill-active cursor-pointer">💬 Chat & Appels</button>
+                        <button type="button" data-commun-tab="dates" class="commun-subtab suggestion-pill px-2 py-1.5 rounded-xl text-[11px] text-amber-100 text-center cursor-pointer">✨ Moments à Deux</button>
+                        <button type="button" data-commun-tab="games" class="commun-subtab suggestion-pill px-2 py-1.5 rounded-xl text-[11px] text-amber-100 text-center cursor-pointer">🎲 Jeux à Deux</button>
+                        <button type="button" data-commun-tab="projects" class="commun-subtab suggestion-pill px-2 py-1.5 rounded-xl text-[11px] text-amber-100 text-center cursor-pointer">🏡 Projets Communs</button>
+                    </div>
+
+                    <div id="communDatesPanel" class="hidden glass-panel rounded-2xl p-3 space-y-2 border border-amber-300/35">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <span class="text-xs font-medium text-amber-200">✨ Idées de Moments & Sorties</span>
+                            <div id="dateAmbiancePills" class="flex items-center gap-1 flex-wrap"></div>
+                        </div>
+                        <div id="communDatesList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-32 overflow-y-auto custom-scroll"></div>
+                    </div>
+
+                    <div id="communMiniGamePanel" class="hidden glass-panel rounded-2xl p-3 space-y-2 border border-amber-300/35">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-medium text-amber-200">🎲 Questions & Défis Synchronisés</span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="gameTurnIndicator" class="text-[10px] px-2 py-0.5 rounded-full bg-rose-400/20 text-rose-200 border border-rose-300/30">Tour synchronisé</span>
+                                <button type="button" id="nextGameQuestionBtn" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/25 hover:bg-amber-400/40 text-amber-100 cursor-pointer">Tirer ↻</button>
+                            </div>
+                        </div>
+                        <p id="communGameQuestionText" class="font-poetic text-base sm:text-lg text-amber-50"></p>
+                        <button type="button" id="sendGameAnswerBtn" class="text-[11px] px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/35 text-amber-100 cursor-pointer">
+                            Envoyer cette carte dans notre chat ✦
+                        </button>
+                    </div>
+
+                    <div id="communProjectsPanel" class="hidden glass-panel rounded-2xl p-3 space-y-2 border border-amber-300/35">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-medium text-amber-200">🏡 Nos Projets Communs Partagés</span>
+                            <span id="projectsProgressBadge" class="text-[10px] text-amber-200/80"></span>
+                        </div>
+                        <div id="communProjectsList" class="space-y-1.5 max-h-28 overflow-y-auto custom-scroll"></div>
+                        <div class="flex gap-2">
+                            <input id="newCommunProjectInput" type="text" maxlength="100" placeholder="Ajouter un voyage, projet ou moment commun..."
+                                class="poetic-input flex-grow rounded-xl px-3 py-1.5 text-xs">
+                            <button type="button" id="addCommunProjectBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-medium text-amber-100 cursor-pointer shrink-0">
+                                + Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PORTAIL @NOM_UTILISATEUR (PROFIL + CONNEXION DIRECTE PAR @PSEUDO) -->
+                <div id="handlePortal" class="hidden flex-grow overflow-y-auto custom-scroll space-y-3 py-1">
+                    <div class="room-badge-box rounded-2xl p-3.5 text-center space-y-1">
+                        <p class="text-[11px] uppercase tracking-widest text-amber-300/90">Connexion par @nom_utilisateur • Style Instagram</p>
+                        <h3 class="font-poetic text-xl sm:text-2xl font-semibold text-amber-100">Votre Espace Commun Instantané</h3>
+                        <p class="text-xs text-slate-300/90 font-light">
+                            Plus besoin de code secret à partager : crée ton <span class="text-amber-200 font-mono">@pseudo</span> et entre le <span class="text-amber-200 font-mono">@pseudo</span> de ton partenaire ou ami pour ouvrir directement votre salle commune.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Étape 1 : Mon profil -->
+                        <div class="glass-panel rounded-2xl p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-amber-200">1. Mon Profil Personnel</span>
+                                <span id="cloudNetworkBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-white/15">
+                                    ⏳ Connexion...
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <input id="portalAvatarInput" type="text" maxlength="4" placeholder="🌙"
+                                    class="poetic-input w-12 text-center rounded-xl py-1.5 text-base">
+                                <input id="portalFirstNameInput" type="text" maxlength="24" placeholder="Ton prénom (ex. Amina)"
+                                    class="poetic-input flex-grow rounded-xl px-3 py-1.5 text-xs">
+                            </div>
+
+                            <div>
+                                <label for="portalMyHandleInput" class="block text-[10px] text-slate-300/80 mb-1">Ton @nom_utilisateur unique :</label>
+                                <input id="portalMyHandleInput" type="text" maxlength="24" placeholder="ex. @amina_26"
+                                    class="poetic-input w-full rounded-xl px-3 py-1.5 text-xs font-mono">
+                            </div>
+
+                            <div>
+                                <label for="portalBioInput" class="block text-[10px] text-slate-300/80 mb-1">Statut / humeur du moment :</label>
+                                <input id="portalBioInput" type="text" maxlength="60" placeholder="En quête de paix et de belles conversations ✨"
+                                    class="poetic-input w-full rounded-xl px-3 py-1.5 text-xs">
+                            </div>
+
+                            <button type="button" id="saveMyProfilePortalBtn" class="glass-btn w-full py-2 rounded-xl text-xs font-medium text-amber-100 cursor-pointer">
+                                Enregistrer mon profil @pseudo ✓
+                            </button>
+                            <p id="profileSaveFeedback" class="text-[11px] text-emerald-300 hidden">✓ Profil enregistré et publié !</p>
+                        </div>
+
+                        <!-- Étape 2 : Rejoindre @pseudo du partenaire/ami -->
+                        <div class="glass-panel rounded-2xl p-3.5 space-y-2.5 flex flex-col justify-between">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-rose-200">2. Ouvrir la Salle Commune</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-400/15 text-rose-200 border border-rose-300/30">
+                                        Direct par @pseudo
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <label for="portalTargetHandleInput" class="block text-[10px] text-slate-300/85 mb-1">
+                                        @nom_utilisateur de ton partenaire ou ami :
+                                    </label>
+                                    <input id="portalTargetHandleInput" type="text" maxlength="24" placeholder="ex. @fallou_ctrl"
+                                        class="poetic-input w-full rounded-xl px-3 py-2 text-sm font-mono">
+                                </div>
+
+                                <div id="knownProfilesList" class="space-y-1">
+                                    <div class="text-[10px] text-slate-400">Profils récents / suggérés :</div>
+                                    <div id="knownProfilesChips" class="flex flex-wrap gap-1.5"></div>
+                                </div>
+
+                                <p id="portalErrorMessage" class="text-xs text-rose-200 hidden leading-relaxed"></p>
+                            </div>
+
+                            <div class="space-y-1.5 pt-1">
+                                <button type="button" id="openCommonRoomBtn" class="glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-medium text-amber-100 cursor-pointer">
+                                    Entrer dans l'interface commune →
+                                </button>
+                                <button type="button" id="quickDemoPairBtn" class="w-full py-1.5 rounded-xl text-[11px] text-amber-200/90 hover:text-amber-100 bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer">
+                                    ⚡ Aperçu instantané (@moi ↔ @partenaire)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BANDEAU SALLE COMMUNE ACTIVE + BOUTONS APPEL VOCAL & VIDÉO -->
+                <div id="activeRoomBanner" class="hidden mb-2 px-3 py-2 rounded-2xl room-badge-box flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 text-xs min-w-0">
+                        <span class="inline-flex items-center gap-1.5 text-emerald-300 font-medium shrink-0">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            En direct
+                        </span>
+                        <span class="font-mono text-amber-200 font-semibold truncate" id="activeRoomPairLabel">@moi ↔ @partenaire</span>
+                        <span id="remotePresenceTag" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-900/70 text-slate-300 border border-white/10"></span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" id="startAudioCallBtn" class="glass-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium text-emerald-200 border-emerald-400/35 hover:bg-emerald-500/20 flex items-center gap-1 cursor-pointer" title="Appel vocal en direct">
+                            <span>📞</span>
+                            <span class="hidden sm:inline">Vocal</span>
+                        </button>
+                        <button type="button" id="startVideoCallBtn" class="glass-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium text-rose-200 border-rose-400/35 hover:bg-rose-500/20 flex items-center gap-1 cursor-pointer" title="Appel vidéo en direct">
+                            <span>📹</span>
+                            <span class="hidden sm:inline">Vidéo</span>
+                        </button>
+                        <button type="button" id="switchPeerBtn" class="text-[11px] px-2 py-1 rounded-full text-slate-300 hover:text-amber-200 bg-white/5 border border-white/10 cursor-pointer">
+                            Changer @pseudo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PANNEAU D'APPEL VOCAL / VIDÉO WEBRTC EN DIRECT -->
+                <div id="callStagePanel" class="hidden mb-2.5 rounded-2xl p-3 bg-slate-950/90 border border-amber-300/40 space-y-2.5 shrink-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 text-xs">
+                            <span id="callStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span id="callStatusLabel" class="font-medium text-amber-100">Appel en cours...</span>
+                            <span id="callTimerLabel" class="font-mono text-[11px] text-amber-200/80">00:00</span>
+                        </div>
+                        <span id="callModeBadge" class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30">
+                            WebRTC Live
+                        </span>
+                    </div>
+
+                    <div id="videoStreamsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="relative rounded-xl overflow-hidden bg-slate-900 border border-white/10 aspect-video flex items-center justify-center">
+                            <video id="remoteVideoEl" autoplay playsinline class="w-full h-full object-cover hidden"></video>
+                            <div id="remoteAudioPlaceholder" class="flex flex-col items-center justify-center gap-1.5 p-3 text-center">
+                                <span id="remoteCallAvatar" class="text-3xl">💫</span>
+                                <span id="remoteCallName" class="text-xs font-medium text-amber-100">@partenaire</span>
+                                <span id="remoteCallSub" class="text-[10px] text-slate-400">En attente du flux distant...</span>
+                            </div>
+                        </div>
+
+                        <div class="relative rounded-xl overflow-hidden bg-slate-900 border border-amber-300/25 aspect-video flex items-center justify-center">
+                            <video id="localVideoEl" autoplay playsinline muted class="w-full h-full object-cover mirror hidden"></video>
+                            <div id="localAudioPlaceholder" class="flex flex-col items-center justify-center gap-1 p-3 text-center">
+                                <span id="localCallAvatar" class="text-2xl">🌙</span>
+                                <span id="localCallName" class="text-[11px] font-medium text-amber-200">Toi</span>
+                            </div>
+                            <span class="absolute bottom-1.5 left-2 text-[10px] px-2 py-0.5 rounded-full bg-black/60 text-amber-100">Caméra locale</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button type="button" id="toggleMuteBtn" class="glass-btn px-3 py-1.5 rounded-full text-xs text-amber-100 cursor-pointer">
+                            🎙️ Micro ON
+                        </button>
+                        <button type="button" id="toggleCameraBtn" class="glass-btn px-3 py-1.5 rounded-full text-xs text-amber-100 cursor-pointer">
+                            📷 Caméra ON
+                        </button>
+                        <button type="button" id="simulateRemoteConnectBtn" class="px-3 py-1.5 rounded-full text-[11px] bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/30 text-amber-200 cursor-pointer">
+                            ✨ Aperçu flux test
+                        </button>
+                        <button type="button" id="hangupCallBtn" class="px-4 py-1.5 rounded-full text-xs font-medium bg-rose-500/80 hover:bg-rose-500 text-white cursor-pointer">
+                            📵 Raccrocher
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fil de discussion -->
+                <div id="chatMessages" class="flex-grow overflow-y-auto custom-scroll pr-1.5 mb-2 space-y-3 min-h-[120px]"></div>
+
+                <!-- Barre d'emojis rapide (visible surtout dans l'espace commun ou facilement accessible) -->
+                <div id="emojiQuickBar" class="hidden flex items-center gap-1 overflow-x-auto custom-scroll pb-1.5 mb-1 shrink-0">
+                    <span class="text-[10px] text-slate-400 shrink-0 mr-1">Emojis :</span>
+                </div>
+
+                <!-- Suggestions rapides cliquables -->
+                <div id="quickSuggestions" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1.5 mb-1 shrink-0"></div>
+
+                <!-- Barre d'enregistrement vocal / statut média -->
+                <div id="mediaRecorderBar" class="hidden mb-2 px-3 py-2 rounded-2xl bg-rose-500/15 border border-rose-400/40 flex items-center justify-between gap-2 shrink-0">
+                    <div class="flex items-center gap-2 text-xs text-rose-100">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping"></span>
+                        <span id="recorderStatusText">Enregistrement vocal en cours...</span>
+                        <span id="recorderTimerText" class="font-mono text-amber-200">00:00</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="cancelRecordBtn" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-slate-200 cursor-pointer">Annuler</button>
+                        <button type="button" id="stopAndSendRecordBtn" class="px-3 py-1 rounded-full text-[11px] font-medium bg-emerald-500/80 hover:bg-emerald-500 text-white cursor-pointer">Envoyer ✓</button>
+                    </div>
+                </div>
+
+                <!-- Formulaire d'envoi (Texte + Emojis + Vocal + Vidéo) -->
+                <form id="chatForm" class="flex items-end gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" id="toggleEmojiBarBtn" title="Emojis" class="glass-btn h-11 w-10 sm:w-11 rounded-2xl flex items-center justify-center text-base shrink-0 cursor-pointer">
+                        😊
+                    </button>
+
+                    <button type="button" id="voiceRecordBtn" title="Enregistrer un message vocal" class="glass-btn h-11 w-10 sm:w-11 rounded-2xl flex items-center justify-center text-base shrink-0 cursor-pointer">
+                        🎤
+                    </button>
+
+                    <button type="button" id="videoCaptureBtn" title="Filmer ou envoyer une vidéo" class="glass-btn h-11 w-10 sm:w-11 rounded-2xl flex items-center justify-center text-base shrink-0 cursor-pointer">
+                        🎬
+                    </button>
+                    <input id="videoFileInput" type="file" accept="video/*,audio/*" class="hidden">
+
+                    <div class="relative flex-grow">
+                        <textarea id="chatInput" rows="1" maxlength="600"
+                            placeholder="Écris un message, ajoute un emoji, un vocal ou une vidéo..."
+                            class="poetic-input w-full rounded-2xl px-3.5 py-2.5 text-sm resize-none leading-snug max-h-24 overflow-y-auto"></textarea>
+                    </div>
+
+                    <button type="submit" id="sendBtn" aria-label="Envoyer" class="glass-btn h-11 w-11 sm:w-auto sm:px-4 rounded-2xl flex items-center justify-center space-x-1 text-amber-100 font-medium text-sm shrink-0 cursor-pointer">
+                        <span class="hidden sm:inline">Envoyer</span>
+                        <span class="text-amber-300 text-base">✦</span>
+                    </button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MODALE PROFIL @NOM_UTILISATEUR                        -->
+    <!-- ===================================================== -->
+    <div id="profileModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md opacity-0 transition-opacity duration-300">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 border border-amber-300/35">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <h3 class="font-poetic text-2xl font-semibold text-amber-100">Mon Profil @nom_utilisateur</h3>
+                <button type="button" id="closeProfileModalBtn" class="text-slate-400 hover:text-amber-200 text-lg cursor-pointer">✕</button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div class="flex items-center gap-2">
+                    <input id="modalAvatarInput" type="text" maxlength="4" class="poetic-input w-14 text-center rounded-xl py-2 text-lg">
+                    <input id="modalFirstNameInput" type="text" maxlength="24" placeholder="Prénom" class="poetic-input flex-grow rounded-xl px-3 py-2">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-slate-300 mb-1">@nom_utilisateur unique (minuscules, sans espaces)</label>
+                    <input id="modalHandleInput" type="text" maxlength="24" placeholder="@amina_26" class="poetic-input w-full rounded-xl px-3 py-2 font-mono">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-slate-300 mb-1">Bio / Humeur</label>
+                    <input id="modalBioInput" type="text" maxlength="70" placeholder="À l'écoute des étoiles et des cœurs..." class="poetic-input w-full rounded-xl px-3 py-2">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="saveProfileModalBtn" class="glass-btn px-5 py-2 rounded-full text-xs font-medium text-amber-100 cursor-pointer">
+                        Sauvegarder le profil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MODALE LIBÉRER UNE PENSÉE LOURDE EN ÉTOILE            -->
+    <!-- ===================================================== -->
+    <div id="releaseModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 space-y-4 border border-amber-300/35">
+            <div class="flex items-center justify-between">
+                <h3 class="font-poetic text-2xl font-semibold text-amber-100">Libérer une pensée en étoile</h3>
+                <button type="button" id="closeReleaseModalBtn" class="text-slate-400 hover:text-amber-200 text-lg cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300/90 font-light leading-relaxed">
+                Dépose une douleur, un regret, une peur ou une tristesse. La flamme la transformera en étoile brillante dans le ciel nocturne et la gardera dans ta Mémoire Intégrée.
+            </p>
+            <form id="releaseForm" class="space-y-3">
+                <textarea id="releaseTextarea" rows="3" maxlength="240" required
+                    placeholder="Ex. J'ai peur de ne pas être à la hauteur, ou je regrette ce silence..."
+                    class="poetic-input w-full rounded-2xl p-3.5 text-sm resize-none"></textarea>
+                <div class="flex justify-end gap-2">
+                    <button type="button" id="cancelReleaseBtn" class="px-4 py-2 rounded-full text-xs text-slate-300 hover:text-white bg-white/5 cursor-pointer">
+                        Annuler
+                    </button>
+                    <button type="submit" class="glass-btn px-5 py-2 rounded-full text-xs font-medium text-amber-100 cursor-pointer">
+                        Élever vers les étoiles ✨
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MODALE MÉMOIRE INTÉGRÉE & PROFIL PERSISTANT (🧠)       -->
+    <!-- ===================================================== -->
+    <div id="memoryModal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-md opacity-0 transition-opacity duration-300">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col p-5 sm:p-6 space-y-4 border border-amber-300/35">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 shrink-0">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🧠</span>
+                    <div>
+                        <h3 class="font-poetic text-2xl font-semibold text-amber-100">Mémoire Intégrée & Profil Persistant</h3>
+                        <p class="text-[11px] text-slate-300/80">Sauvegarde de ton @pseudo, tes étoiles, tes favoris et ton historique</p>
+                    </div>
+                </div>
+                <button type="button" id="closeMemoryModalBtn" class="text-slate-400 hover:text-amber-200 text-lg cursor-pointer">✕</button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto custom-scroll space-y-4 pr-1">
+                <div id="memoryProfileSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+
+                <form id="memoryNoteForm" class="glass-panel rounded-2xl p-3 space-y-2">
+                    <label for="memoryNoteInput" class="block text-xs font-medium text-amber-200">✍️ Ajouter une note ou un souvenir précieux :</label>
+                    <div class="flex gap-2">
+                        <input id="memoryNoteInput" type="text" maxlength="200" required placeholder="Une pensée, un conseil ou un moment à garder..."
+                            class="poetic-input flex-grow rounded-xl px-3 py-2 text-xs">
+                        <button type="submit" class="glass-btn px-3.5 py-2 rounded-xl text-xs font-medium text-amber-100 cursor-pointer shrink-0">
+                            Sauvegarder
+                        </button>
+                    </div>
+                </form>
+
+                <div class="space-y-1.5">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-200/90">✨ Pensées libérées en étoiles</h4>
+                    <div id="memoryStarsList" class="space-y-1.5 text-xs"></div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-200/90">📜 Historique des conseils, confessions & favoris</h4>
+                    <div id="memoryJournalList" class="space-y-2 text-xs"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10 shrink-0">
+                <button type="button" id="exportMemoryBtn" class="glass-btn px-3.5 py-2 rounded-full text-xs text-amber-100 cursor-pointer">
+                    📋 Copier mon carnet mémoire
+                </button>
+                <div class="flex items-center gap-2">
+                    <span id="memoryActionFeedback" class="text-[11px] text-emerald-300 hidden"></span>
+                    <button type="button" id="clearMemoryBtn" class="px-3.5 py-2 rounded-full text-xs text-rose-200 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 cursor-pointer">
+                        Réinitialiser la mémoire
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =====================================================
+        // 1. MOTEUR SONORE WEB AUDIO API (FA MAJEUR 9 + CARILLONS)
+        // =====================================================
+        class SoundscapeEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.isPlaying = false;
+                this.pentatonic = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+            }
+
+            init() {
+                if (this.ctx) return;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                this.ctx = new AudioCtx();
+                this.masterGain = this.ctx.createGain();
+                this.masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+                this.masterGain.connect(this.ctx.destination);
+
+                // Nappe harmonique en Fa majeur 9 (F2, C3, E3, G3, A3)
+                const freqs = [87.31, 130.81, 164.81, 196.00, 220.00];
+                freqs.forEach((f, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const filter = this.ctx.createBiquadFilter();
+                    const g = this.ctx.createGain();
+                    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(f, this.ctx.currentTime);
+                    osc.detune.setValueAtTime((idx - 2) * 3.5, this.ctx.currentTime);
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(360, this.ctx.currentTime);
+                    g.gain.setValueAtTime(idx === 0 ? 0.14 : 0.065, this.ctx.currentTime);
+                    osc.connect(filter);
+                    filter.connect(g);
+                    g.connect(this.masterGain);
+                    osc.start();
+                });
+            }
+
+            ensurePlaying() {
+                this.init();
+                if (!this.ctx) return false;
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+                if (!this.isPlaying) {
+                    this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+                    this.masterGain.gain.setTargetAtTime(0.24, this.ctx.currentTime, 0.9);
+                    this.isPlaying = true;
+                }
+                return this.isPlaying;
+            }
+
+            toggleMute() {
+                this.init();
+                if (!this.ctx) return false;
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+                if (this.isPlaying) {
+                    this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+                    this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.35);
+                    this.isPlaying = false;
+                } else {
+                    this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+                    this.masterGain.gain.setTargetAtTime(0.24, this.ctx.currentTime, 0.7);
+                    this.isPlaying = true;
+                }
+                return this.isPlaying;
+            }
+
+            playChime(pitchMultiplier = 1.0) {
+                if (!this.isPlaying || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const base = this.pentatonic[Math.floor(Math.random() * this.pentatonic.length)] * pitchMultiplier;
+                const osc = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(base, now);
+                g.gain.setValueAtTime(0.001, now);
+                g.gain.linearRampToValueAtTime(0.11, now + 0.03);
+                g.gain.exponentialRampToValueAtTime(0.0008, now + 1.8);
+                osc.connect(g);
+                g.connect(this.masterGain);
+                osc.start(now);
+                osc.stop(now + 1.9);
+            }
+
+            playReleaseChord() {
+                if (!this.isPlaying || !this.ctx) return;
+                [349.23, 440.00, 523.25, 659.25].forEach((freq, i) => {
+                    setTimeout(() => {
+                        if (!this.isPlaying || !this.ctx) return;
+                        const now = this.ctx.currentTime;
+                        const osc = this.ctx.createOscillator();
+                        const g = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+                        g.gain.setValueAtTime(0.001, now);
+                        g.gain.linearRampToValueAtTime(0.09, now + 0.06);
+                        g.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
+                        osc.connect(g);
+                        g.connect(this.masterGain);
+                        osc.start(now);
+                        osc.stop(now + 2.5);
+                    }, i * 110);
+                });
+            }
+        }
+
+        // =====================================================
+        // 2. MÉMOIRE INTÉGRÉE, PROFILS @PSEUDO & SALLES COMMUNES
+        // =====================================================
+        class ProfileAndRoomSyncEngine {
+            constructor() {
+                this.storageKey = 'aube_interieure_memory_v4';
+                this.roomsPrefix = 'aube_interieure_room_';
+                this.profilesPrefix = 'aube_interieure_profile_';
+                this.appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+                this.db = null;
+                this.auth = null;
+                this.user = null;
+                this.isCloudOnline = false;
+                this.roomUnsub = null;
+                this.channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('aube_interieure_comm_bus') : null;
+                this.onRemoteRoomUpdate = null;
+
+                this.memory = this.loadLocalMemory();
+                this.authReadyPromise = this.initFirebase();
+
+                if (this.channel) {
+                    this.channel.onmessage = (event) => {
+                        const msg = event.data;
+                        if (msg && msg.type === 'ROOM_UPDATED' && this.onRemoteRoomUpdate) {
+                            this.onRemoteRoomUpdate(msg.roomKey, msg.payload);
+                        }
+                    };
+                }
+
+                window.addEventListener('storage', (e) => {
+                    if (e.key && e.key.startsWith(this.roomsPrefix) && e.newValue && this.onRemoteRoomUpdate) {
+                        try {
+                            const key = e.key.replace(this.roomsPrefix, '');
+                            this.onRemoteRoomUpdate(key, JSON.parse(e.newValue));
+                        } catch (err) {}
+                    }
+                });
+            }
+
+            normalizeHandle(raw) {
+                const cleaned = String(raw || '')
+                    .toLowerCase()
+                    .trim()
+                    .replace(/[^a-z0-9_]/g, '');
+                if (!cleaned) return '@mon_profil';
+                return '@' + cleaned;
+            }
+
+            makePairKey(handleA, handleB) {
+                const a = this.normalizeHandle(handleA).replace(/^@/, '');
+                const b = this.normalizeHandle(handleB).replace(/^@/, '');
+                return [a, b].sort().join('__');
+            }
+
+            defaultMemory() {
+                return {
+                    userName: '',
+                    handle: '@mon_profil',
+                    avatar: '🌙',
+                    bio: 'En quête de paix et de belles conversations ✨',
+                    dominantMood: 'Triste',
+                    seductionGender: 'male',
+                    lastPeerHandle: '',
+                    recentHandles: ['@amina_26', '@fallou_ctrl', '@partenaire'],
+                    releasedStars: [],
+                    journalEntries: []
+                };
+            }
+
+            loadLocalMemory() {
+                try {
+                    const raw = localStorage.getItem(this.storageKey);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        parsed.handle = this.normalizeHandle(parsed.handle || '@mon_profil');
+                        return { ...this.defaultMemory(), ...parsed };
+                    }
+                } catch (e) {}
+                return this.defaultMemory();
+            }
+
+            saveMemory() {
+                try {
+                    localStorage.setItem(this.storageKey, JSON.stringify(this.memory));
+                } catch (e) {}
+                this.syncProfileToFirestore();
+            }
+
+            addRecentHandle(rawHandle) {
+                const h = this.normalizeHandle(rawHandle);
+                if (!h || h === '@mon_profil' || h === this.memory.handle) return;
+                const set = new Set([h, ...(this.memory.recentHandles || [])]);
+                this.memory.recentHandles = Array.from(set).slice(0, 8);
+                this.saveMemory();
+            }
+
+            addJournalEntry(category, title, content) {
+                this.memory.journalEntries.unshift({
+                    id: Date.now() + Math.random(),
+                    category,
+                    title,
+                    content,
+                    time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+                    date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })
+                });
+                if (this.memory.journalEntries.length > 40) {
+                    this.memory.journalEntries = this.memory.journalEntries.slice(0, 40);
+                }
+                this.saveMemory();
+            }
+
+            addReleasedStar(thought) {
+                this.memory.releasedStars.unshift({
+                    id: Date.now(),
+                    thought,
+                    date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+                });
+                if (this.memory.releasedStars.length > 30) {
+                    this.memory.releasedStars = this.memory.releasedStars.slice(0, 30);
+                }
+                this.addJournalEntry('Étoile libérée', 'Pensée transformée en lumière', thought);
+            }
+
+            clearMemory() {
+                const keepProfile = {
+                    userName: this.memory.userName,
+                    handle: this.memory.handle,
+                    avatar: this.memory.avatar,
+                    bio: this.memory.bio
+                };
+                this.memory = { ...this.defaultMemory(), ...keepProfile };
+                this.saveMemory();
+            }
+
+            async initFirebase() {
+                try {
+                    if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                        this.isCloudOnline = false;
+                        return false;
+                    }
+                    const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                    const app = initializeApp(cfg);
+                    this.auth = getAuth(app);
+                    this.db = getFirestore(app);
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(this.auth, __initial_auth_token);
+                        this.user = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(this.auth);
+                        this.user = cred.user;
+                    }
+                    this.isCloudOnline = Boolean(this.db && this.user);
+                    return this.isCloudOnline;
+                } catch (e) {
+                    this.isCloudOnline = false;
+                    return false;
+                }
+            }
+
+            profileDocRef(handle) {
+                if (!this.db || !this.user) return null;
+                const cleanId = this.normalizeHandle(handle).replace(/^@/, '');
+                return doc(this.db, 'artifacts', this.appId, 'public', 'data', 'profiles', cleanId);
+            }
+
+            roomDocRef(pairKey) {
+                if (!this.db || !this.user || !pairKey) return null;
+                return doc(this.db, 'artifacts', this.appId, 'public', 'data', 'rooms', pairKey);
+            }
+
+            async syncProfileToFirestore() {
+                const cleanHandle = this.normalizeHandle(this.memory.handle);
+                const profilePayload = {
+                    handle: cleanHandle,
+                    userName: this.memory.userName || cleanHandle,
+                    avatar: this.memory.avatar || '🌙',
+                    bio: this.memory.bio || '',
+                    updatedAt: Date.now()
+                };
+                try {
+                    localStorage.setItem(this.profilesPrefix + cleanHandle, JSON.stringify(profilePayload));
+                } catch (e) {}
+
+                await this.authReadyPromise;
+                const ref = this.profileDocRef(cleanHandle);
+                if (ref && this.user) {
+                    try {
+                        await setDoc(ref, profilePayload, { merge: true });
+                    } catch (e) {}
+                }
+            }
+
+            async fetchProfile(rawHandle) {
+                const cleanHandle = this.normalizeHandle(rawHandle);
+                await this.authReadyPromise;
+                const ref = this.profileDocRef(cleanHandle);
+                if (ref && this.user) {
+                    try {
+                        const snap = await getDoc(ref);
+                        if (snap.exists()) return snap.data();
+                    } catch (e) {}
+                }
+                try {
+                    const raw = localStorage.getItem(this.profilesPrefix + cleanHandle);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+                return {
+                    handle: cleanHandle,
+                    userName: cleanHandle.replace(/^@/, ''),
+                    avatar: '✨',
+                    bio: 'Connecté sur L’Aube Intérieure'
+                };
+            }
+
+            getLocalRoom(pairKey) {
+                try {
+                    const raw = localStorage.getItem(this.roomsPrefix + pairKey);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            saveLocalRoom(pairKey, payload) {
+                const enriched = { ...payload, pairKey, updatedAt: Date.now() };
+                try {
+                    localStorage.setItem(this.roomsPrefix + pairKey, JSON.stringify(enriched));
+                } catch (e) {}
+                if (this.channel) {
+                    this.channel.postMessage({ type: 'ROOM_UPDATED', roomKey: pairKey, payload: enriched });
+                }
+                return enriched;
+            }
+
+            async openOrCreateRoom(myHandle, peerHandle, myProfile) {
+                await this.authReadyPromise;
+                const normMe = this.normalizeHandle(myHandle);
+                const normPeer = this.normalizeHandle(peerHandle);
+                const pairKey = this.makePairKey(normMe, normPeer);
+
+                const localRoom = this.getLocalRoom(pairKey);
+                let remoteRoom = null;
+
+                const ref = this.roomDocRef(pairKey);
+                if (ref && this.user) {
+                    try {
+                        const snap = await getDoc(ref);
+                        if (snap.exists()) remoteRoom = snap.data();
+                    } catch (e) {}
+                }
+
+                const base = remoteRoom || localRoom || {
+                    pairKey,
+                    participants: [normMe, normPeer],
+                    coupleStateId: 'complices',
+                    meterScore: 84,
+                    coupleProjects: [
+                        { id: 1, title: "Appel vidéo & soirée confidences", done: false },
+                        { id: 2, title: "Partager nos musiques & souvenirs", done: true }
+                    ],
+                    gameQuestionIndex: 0,
+                    callSignal: null,
+                    chatHistory: [{
+                        id: 'init-' + pairKey,
+                        role: 'model',
+                        senderHandle: '@aube_ia',
+                        senderName: 'Aube IA',
+                        text: `Espace commun ouvert entre ${normMe} et ${normPeer} ! Vous pouvez envoyer des textes, emojis, messages vocaux, vidéos, ou lancer un appel vocal et vidéo en direct.`
+                    }]
+                };
+
+                const mergedParticipants = Array.from(new Set([...(base.participants || []), normMe, normPeer]));
+                const updatedRoom = {
+                    ...base,
+                    pairKey,
+                    participants: mergedParticipants,
+                    lastActiveBy: normMe,
+                    lastActiveAt: Date.now()
+                };
+
+                this.saveLocalRoom(pairKey, updatedRoom);
+                if (ref && this.user) {
+                    try {
+                        await setDoc(ref, updatedRoom, { merge: true });
+                    } catch (e) {}
+                }
+
+                return { pairKey, room: updatedRoom, cloudSynced: Boolean(ref && this.user) };
+            }
+
+            async appendMessageToRoom(pairKey, msgObj, extraFields = {}) {
+                await this.authReadyPromise;
+                const current = this.getLocalRoom(pairKey) || {};
+                const nextHistory = [...(current.chatHistory || []), msgObj];
+                this.saveLocalRoom(pairKey, {
+                    ...current,
+                    ...extraFields,
+                    chatHistory: nextHistory
+                });
+
+                const ref = this.roomDocRef(pairKey);
+                if (ref && this.user) {
+                    try {
+                        await updateDoc(ref, {
+                            ...extraFields,
+                            chatHistory: arrayUnion(msgObj),
+                            updatedAt: Date.now()
+                        });
+                    } catch (e) {
+                        await setDoc(ref, {
+                            ...current,
+                            ...extraFields,
+                            pairKey,
+                            chatHistory: nextHistory,
+                            updatedAt: Date.now()
+                        }, { merge: true });
+                    }
+                }
+            }
+
+            async pushRoomFields(pairKey, fields) {
+                await this.authReadyPromise;
+                const current = this.getLocalRoom(pairKey) || {};
+                const merged = this.saveLocalRoom(pairKey, { ...current, ...fields });
+                const ref = this.roomDocRef(pairKey);
+                if (ref && this.user) {
+                    try {
+                        await setDoc(ref, { ...fields, pairKey, updatedAt: Date.now() }, { merge: true });
+                    } catch (e) {}
+                }
+                return merged;
+            }
+
+            async subscribeToRoom(pairKey, cb) {
+                this.unsubscribeRoom();
+                await this.authReadyPromise;
+
+                this.onRemoteRoomUpdate = (updatedKey, payload) => {
+                    if (updatedKey === pairKey) cb(payload);
+                };
+
+                const ref = this.roomDocRef(pairKey);
+                if (ref && this.user) {
+                    this.roomUnsub = onSnapshot(ref, (snap) => {
+                        if (snap.exists()) {
+                            const data = snap.data();
+                            try {
+                                localStorage.setItem(this.roomsPrefix + pairKey, JSON.stringify(data));
+                            } catch (e) {}
+                            cb(data);
+                        }
+                    }, () => {});
+                }
+            }
+
+            unsubscribeRoom() {
+                this.onRemoteRoomUpdate = null;
+                if (this.roomUnsub) {
+                    this.roomUnsub();
+                    this.roomUnsub = null;
+                }
+            }
+        }
+
+        // =====================================================
+        // 3. CERVEAU D'EXPLORATION IA & DONNÉES DES 3 UNIVERS
+        // =====================================================
+        const CONFESSION_MOODS = [
+            { id: 'Triste', emoji: '😢', label: 'Triste' },
+            { id: 'Anxieux', emoji: '😰', label: 'Anxieux' },
+            { id: 'Regret', emoji: '😔', label: 'Regret' },
+            { id: 'Mélancolique', emoji: '🌧️', label: 'Mélancolique' },
+            { id: 'Perdu', emoji: '🧭', label: 'Perdu' },
+            { id: 'Solitaire', emoji: '🌙', label: 'Solitaire' }
+        ];
+
+        const SOULS_PROFILES = [
+            {
+                name: "Élise",
+                emotion: "Regret",
+                opening: "Bonsoir... J'ai laissé filer des mots durs par colère envers quelqu'un que j'aime. J'ai le cœur lourd et j'ai peur d'avoir tout abîmé.",
+                suggestions: [
+                    "Reconnaître sa douleur avec humilité est déjà le début de la guérison.",
+                    "Quelle parole douce aimerais-tu lui écrire une fois le calme revenu ?"
+                ]
+            },
+            {
+                name: "Malik",
+                emotion: "Solitude",
+                opening: "La nuit est immense et j'ai l'impression de porter mes doutes tout seul. Comment garde-t-on courage quand le silence pèse ?",
+                suggestions: [
+                    "Tu n'es pas seul ce soir : ta voix compte et ton cœur mérite de la douceur.",
+                    "Quel petit geste réconfortant peux-tu t'offrir dès demain ?"
+                ]
+            },
+            {
+                name: "Claire",
+                emotion: "Peur",
+                opening: "J'ai peur de l'avenir et de ne pas être à la hauteur. Chaque choix me paraît vertigineux.",
+                suggestions: [
+                    "Tu n'as pas à gravir toute la montagne ce soir : fais juste un petit pas.",
+                    "La peur prouve que tu tiens à avancer ; respire, je reste près de toi."
+                ]
+            },
+            {
+                name: "Samir",
+                emotion: "Misère intérieure",
+                opening: "Je me sens vidé après trop d'épreuves. Parfois j'ai l'impression de ne plus trouver ma place.",
+                suggestions: [
+                    "Même une petite flamme suffit à éclairer toute une pièce obscure.",
+                    "Quelle force t'a déjà aidé à traverser un moment difficile ?"
+                ]
+            },
+            {
+                name: "Léna",
+                emotion: "Mélancolie",
+                opening: "Je repense à un chapitre fermé et une douce tristesse m'enveloppe. Mon cœur hésite à tourner la page.",
+                suggestions: [
+                    "On peut honorer ce qui a été beau tout en ouvrant les mains à demain.",
+                    "Quel souvenir lumineux veux-tu garder comme une étoile ?"
+                ]
+            },
+            {
+                name: "Noah",
+                emotion: "Perdu",
+                opening: "Je suis à un carrefour et je doute de ma direction. J'ai peur de me tromper de route.",
+                suggestions: [
+                    "Se sentir perdu précède souvent un choix plus fidèle à ton cœur.",
+                    "Qu'est-ce qui ferait vibrer ton cœur si tu n'avais plus peur ?"
+                ]
+            }
+        ];
+
+        const SEDUCTION_GUIDES = {
+            male: [
+                { id: 'approach', title: '💬 Aborder avec naturel', summary: 'Sourire calme, contact visuel franc et accroche liée au moment présent.', testPrompt: "Donne-moi 3 exemples concrets pour aborder une femme naturellement et mets-moi en situation." },
+                { id: 'body', title: '✨ Posture & Charisme', summary: 'Épaules détendues, voix posée, écoute sincère sans précipitation.', testPrompt: "Explique-moi la posture idéale, le regard et le rythme de voix pour dégager un charisme rassurant." },
+                { id: 'dos_donts', title: '⚖️ À faire / À ne pas faire', summary: 'Faire : complimenter un détail vrai. Éviter : insister ou réciter un script.', testPrompt: "Détaille les règles d'or : quoi faire et quoi ne jamais faire lors d'une première approche." },
+                { id: 'confess_love', title: '❤️ Déclarer ses sentiments', summary: 'Exprimer son attachement sans pression ni attente dramatique.', testPrompt: "Comment lui déclarer mes sentiments avec élégance et authenticité ?" }
+            ],
+            female: [
+                { id: 'first_step', title: '🌹 Attirer le premier pas', summary: 'Sourire chaleureux, regard complice de 3 secondes et ouverture subtile.', testPrompt: "Comment charmer un homme pour qu'il ait envie et confiance pour faire le premier pas ?" },
+                { id: 'body', title: '✨ Posture & Charisme', summary: 'Grâce naturelle, présence attentive, écoute qui valorise sa parole.', testPrompt: "Quel langage corporel et quelle énergie adopter pour rayonner d'un charme magnétique ?" },
+                { id: 'dos_donts', title: '⚖️ À faire / À ne pas faire', summary: 'Faire : montrer de la chaleur. Éviter : la froideur défensive par timidité.', testPrompt: "Quoi faire et ne pas faire pour séduire un homme avec douceur et authenticité ?" },
+                { id: 'confess_love', title: '❤️ Déclarer ses sentiments', summary: 'Laisser transparaître l’attachement avec tendresse et clarté.', testPrompt: "Comment avouer mes sentiments à un homme tout en gardant mon élégance et mon mystère ?" }
+            ]
+        };
+
+        const SEDUCTION_SCENARIOS = [
+            { id: 'cafe', label: '☕ Café', desc: "Un café paisible en fin d'après-midi, vous êtes à la table voisine." },
+            { id: 'soiree', label: '✨ Soirée', desc: "Une soirée chaleureuse entre amis autour d'une musique douce." },
+            { id: 'online', label: '💌 Message en ligne', desc: "Premier message privé après avoir échangé quelques regards ou réactions." },
+            { id: 'reunion', label: '🌅 Retrouvailles', desc: "Vous vous revoyez après plusieurs semaines et l'émotion est palpable." }
+        ];
+
+        const COUPLE_STATES = [
+            { id: 'fusionnels', emoji: '💖', label: 'Fusionnels', score: 96, tension: false },
+            { id: 'complices', emoji: '✨', label: 'Complices', score: 84, tension: false },
+            { id: 'nuages', emoji: '🌤️', label: 'Nuages', score: 58, tension: false },
+            { id: 'tensions', emoji: '🌧️', label: 'Tensions', score: 34, tension: true },
+            { id: 'rupture', emoji: '💔', label: 'Fragile', score: 18, tension: true }
+        ];
+
+        const COUPLE_DATES_BY_AMBIANCE = {
+            romantique: [
+                { title: "Pique-nique sous les étoiles", desc: "Plaid, bougies LED, musique douce et playlist de vos chansons préférées." },
+                { title: "Lettre d'amour lue à voix haute", desc: "Chacun écrit 5 raisons pour lesquelles il choisit l'autre aujourd'hui." },
+                { title: "Dîner aux chandelles maison", desc: "Cuisiner ensemble un plat nouveau sans aucun téléphone à table." },
+                { title: "Coucher de soleil & vœux", desc: "Marcher main dans la main au crépuscule et formuler un vœu commun." }
+            ],
+            budget: [
+                { title: "Balade nocturne & chocolat chaud", desc: "Une promenade lente dans un quartier calme avec une boisson chaude." },
+                { title: "Album photo & souvenirs", desc: "Parcourir vos premières photos ensemble et raconter les coulisses." },
+                { title: "Massages mutuels de 15 min", desc: "Ambiance tamisée, huile parfumée et détente totale à tour de rôle." },
+                { title: "Observation des constellations", desc: "S'allonger et repérer les étoiles en partageant vos rêves d'enfance." }
+            ],
+            maison: [
+                { title: "Cabane cocooning & cinéma", desc: "Coussins au salon, guirlandes lumineuses et film choisi à deux." },
+                { title: "Atelier peinture ou dessin duo", desc: "Chacun peint le portrait de l'autre ou un symbole de votre lien." },
+                { title: "Soirée questions profondes", desc: "Tirer des cartes du mini-jeu et répondre à cœur ouvert." },
+                { title: "Dégustation à l'aveugle", desc: "Faire deviner à l'autre 5 saveurs sucrées ou salées les yeux bandés." }
+            ],
+            aventure: [
+                { title: "Escapade surprise d'une journée", desc: "L'un organise l'itinéraire secret vers un lieu naturel ou côtier." },
+                { title: "Lever du soleil au sommet", desc: "Se lever tôt pour voir l'aube ensemble avec un thermos de café." },
+                { title: "Cours découverte à deux", desc: "Danse, poterie, kayak ou cuisine du monde pour rire ensemble." },
+                { title: "Chasse au trésor romantique", desc: "3 indices cachés menant à une petite attention personnalisée." }
+            ]
+        };
+
+        const COUPLE_GAME_QUESTIONS = [
+            "Question de connexion : Quel est le moment précis où tu t'es senti(e) le plus proche de moi récemment ?",
+            "Défi doux : Envoie un message vocal de 10 secondes en disant 3 qualités que tu admires chez l'autre.",
+            "Question profonde : De quoi as-tu le plus besoin entre nous ce mois-ci pour te sentir pleinement épanoui(e) ?",
+            "Défi tendre : Écris ici un message comme si c'était notre tout premier échange.",
+            "Question complice : Quel rêve ou projet commun aimerais-tu que nous réalisions ensemble ?"
+        ];
+
+        const QUICK_EMOJIS = ['❤️', '✨', '🌙', '🥰', '😂', '🙏', '🔥', '🌹', '💫', '🫂', '🎶', '🥂'];
+
+        class ExplorationBrainService {
+            constructor() {
+                this.apiKey = "";
+                this.apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${this.apiKey}`;
+            }
+
+            async callGemini(payload) {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 7500);
+                try {
+                    const response = await fetch(this.apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    return raw ? JSON.parse(raw) : null;
+                } catch (err) {
+                    clearTimeout(timeoutId);
+                    return null;
+                }
+            }
+
+            async explore(state) {
+                const lastUserMsg = [...state.chatHistory].reverse().find(m => m.role === 'user')?.text || "";
+                const nameContext = state.userName ? `Prénom : ${state.userName} (${state.userHandle}).` : "";
+
+                let systemInstruction = "";
+                if (state.universe === 'confession') {
+                    if (state.confessionSubMode === 'self') {
+                        systemInstruction = `Tu es L'Aube Intérieure, un confident doux et bienveillant. ${nameContext} Humeur : "${state.selectedMood}". Réponds avec tendresse et propose 2 ou 3 solutions concrètes.`;
+                    } else {
+                        systemInstruction = `Tu incarnes ${state.currentSoul.name} (${state.currentSoul.emotion}). Réponds avec sensibilité à l'aide reçue.`;
+                    }
+                } else if (state.universe === 'seduction') {
+                    const roleTxt = state.seductionGender === 'male' ? "un homme souhaitant aborder et déclarer ses sentiments" : "une femme souhaitant charmer un homme pour l'inciter au premier pas";
+                    if (state.seductionMode === 'advice') {
+                        systemInstruction = `Tu es coach amoureux pour ${roleTxt}. Donne des conseils concrets et une liste À FAIRE / À NE PAS FAIRE.`;
+                    } else {
+                        systemInstruction = `Tu es coach et partenaire de jeu de rôle dans "${state.seductionScenario.label}" pour ${roleTxt}. Dans 'coachAnalysis', donne Note /10, Points forts, Ce qu'il faut rectifier, Formulation idéale. Dans 'reply', réponds dans la scène.`;
+                    }
+                } else {
+                    systemInstruction = `Tu es l'assistant bienveillant de l'espace commun entre ${state.userHandle} et ${state.peerHandle}. État : "${state.coupleStateId}". Propose des sujets de discussion, une médiation douce si des tensions apparaissent, et des idées pour garder le lien vivant.`;
+                }
+
+                const payload = {
+                    contents: state.chatHistory.slice(-8).filter(m => !m.mediaData).map(m => ({
+                        role: m.role === 'model' ? 'model' : 'user',
+                        parts: [{ text: m.senderHandle ? `${m.senderHandle}: ${m.text}` : m.text }]
+                    })),
+                    systemInstruction: { parts: [{ text: systemInstruction }] },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                reply: { type: "STRING" },
+                                coachAnalysis: { type: "STRING" },
+                                detectedCoupleState: { type: "STRING" },
+                                progressDelta: { type: "INTEGER" },
+                                suggestions: { type: "ARRAY", items: { type: "STRING" } }
+                            },
+                            required: ["reply", "coachAnalysis", "detectedCoupleState", "progressDelta", "suggestions"]
+                        }
+                    }
+                };
+
+                const aiResult = await this.callGemini(payload);
+                if (aiResult && aiResult.reply) return aiResult;
+                return this.smartFallback(state, lastUserMsg);
+            }
+
+            smartFallback(state, lastUserMsg) {
+                const lower = String(lastUserMsg || '').toLowerCase();
+                const greetName = state.userName ? ` ${state.userName}` : "";
+
+                if (state.universe === 'confession') {
+                    if (state.confessionSubMode === 'self') {
+                        const solutionsByMood = {
+                            'Triste': "• Accueille cette tristesse avec douceur sans te juger.\n• Offre-toi un geste réconfortant ce soir.\n• Écris une petite chose lumineuse que tu souhaites vivre demain.",
+                            'Anxieux': "• Inspire 4s, retiens 2s, expire 6s trois fois.\n• Sépare ce qui peut attendre demain matin.\n• Reviens à l'instant présent, tu es en sécurité.",
+                            'Regret': "• Transforme le regret en prise de conscience douce.\n• Prépare un mot sincère si le moment est juste.\n• Accorde-toi le pardon que tu offrirais à un proche.",
+                            'Mélancolique': "• Laisse la nostalgie passer comme un nuage lent.\n• Garde les beaux souvenirs comme des étoiles.\n• Utilise « ✨ » pour libérer une pensée lourde.",
+                            'Perdu': "• Choisis une seule petite action claire pour demain.\n• Écoute ce qui apaise ton cœur plutôt que ce qui l'agite.",
+                            'Solitaire': "• La solitude d'une nuit ne diminue pas ta valeur.\n• Partage un message ou un vocal dans ton espace commun."
+                        };
+                        return {
+                            reply: `Je t'écoute avec toute ma douceur${greetName} (${state.selectedMood}).\n\nSolutions concrètes :\n${solutionsByMood[state.selectedMood] || solutionsByMood['Triste']}`,
+                            coachAnalysis: "",
+                            detectedCoupleState: "",
+                            progressDelta: 20,
+                            suggestions: [
+                                "Merci, ça m'aide à respirer plus calmement.",
+                                "Donne-moi un exercice simple pour retrouver confiance."
+                            ]
+                        };
+                    }
+                    return {
+                        reply: `Merci pour ta présence${greetName}... Tes mots apaisent mes doutes et m'aident à voir plus clair.`,
+                        coachAnalysis: "",
+                        detectedCoupleState: "",
+                        progressDelta: 24,
+                        suggestions: [
+                            "Tu as toute la force nécessaire pour avancer à ton rythme.",
+                            "Quel petit pas vas-tu poser aujourd'hui ?"
+                        ]
+                    };
+                }
+
+                if (state.universe === 'seduction') {
+                    if (state.seductionMode === 'advice') {
+                        return {
+                            reply: state.seductionGender === 'male'
+                                ? `Conseils clés${greetName} :\n• À FAIRE : sourire détendu, regard franc, compliment sincère, déclaration simple et calme.\n• À NE PAS FAIRE : réciter un script, insister ou brusquer.`
+                                : `Conseils clés${greetName} :\n• À FAIRE : sourire chaleureux, regard complice, écoute attentive, ouverture subtile.\n• À NE PAS FAIRE : paraître froide par timidité ou tout contrôler.`,
+                            coachAnalysis: "",
+                            detectedCoupleState: "",
+                            progressDelta: 18,
+                            suggestions: [
+                                "Passons en jeu de rôle maintenant !",
+                                "Quelle phrase d'accroche est la plus naturelle ?"
+                            ]
+                        };
+                    }
+                    const scen = state.seductionScenario || SEDUCTION_SCENARIOS[0];
+                    return {
+                        coachAnalysis: `📊 Note de charme : 8.5/10 (${scen.label})\n• Points forts : Approche respectueuse et chaleureuse.\n• À rectifier : Précise un détail de la scène pour encore plus de naturel.\n• Formulation idéale : "Bonsoir, j'ai beaucoup aimé ton sourire et j'aimerais faire ta connaissance tranquillement."`,
+                        reply: `(${scen.label}) Bonsoir... C'est agréable de discuter avec toi. Qu'est-ce qui t'a donné envie de venir me parler ?`,
+                        detectedCoupleState: "",
+                        progressDelta: 20,
+                        suggestions: [
+                            "Ton énergie m'a tout de suite attiré(e).",
+                            "Comment se passe ta journée jusqu'ici ?"
+                        ]
+                    };
+                }
+
+                const hasTension = /fâch|disput|colère|tension|éloign|rupture|marre|froid|bless|conflit/i.test(lower);
+                return {
+                    reply: hasTension
+                        ? `🕊️ Médiation douce entre ${state.userHandle} et ${state.peerHandle} : exprimez chacun ce que vous ressentez avec « Je », écoutez sans couper la parole, puis proposez un petit geste d'apaisement.`
+                        : `💡 Idée pour votre espace commun : posez-vous cette question à voix haute ou en vocal — « Quel est notre meilleur souvenir commun et qu'aimeriez-vous vivre ensemble cette semaine ? »`,
+                    coachAnalysis: "",
+                    detectedCoupleState: hasTension ? 'tensions' : (state.coupleStateId || 'complices'),
+                    progressDelta: hasTension ? -6 : 15,
+                    suggestions: [
+                        "Propose-nous un jeu ou un défi amusant à deux.",
+                        "Donne-nous un conseil pour rester complices."
+                    ]
+                };
+            }
+        }
+
+        // =====================================================
+        // 4. PARTICULES CANVAS (ÉTOILES, BRUMES, ÉTINCELLES)
+        // =====================================================
+        class EmotionMist {
+            constructor(w, h, label) {
+                this.label = label;
+                this.x = Math.random() * (w * 0.76) + w * 0.12;
+                this.y = Math.random() * (h * 0.34) + h * 0.08;
+                this.vx = (Math.random() - 0.5) * 0.35;
+                this.vy = (Math.random() - 0.5) * 0.25;
+                this.radius = Math.random() * 18 + 36;
+                this.alpha = 0.72;
+                this.phase = Math.random() * Math.PI * 2;
+            }
+            update(w, h) {
+                this.phase += 0.015;
+                this.x += this.vx + Math.sin(this.phase) * 0.22;
+                this.y += this.vy + Math.cos(this.phase) * 0.16;
+                if (this.x < 60 || this.x > w - 60) this.vx *= -1;
+                if (this.y < 50 || this.y > h * 0.46) this.vy *= -1;
+            }
+            draw(ctx) {
+                if (this.alpha <= 0.02) return;
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                const g = ctx.createRadialGradient(this.x, this.y, 4, this.x, this.y, this.radius);
+                g.addColorStop(0, 'rgba(148, 163, 184, 0.34)');
+                g.addColorStop(0.65, 'rgba(71, 85, 105, 0.16)');
+                g.addColorStop(1, 'rgba(15, 23, 42, 0)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'rgba(226, 232, 240, 0.78)';
+                ctx.font = '300 12px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.label, this.x, this.y);
+                ctx.restore();
+            }
+        }
+
+        class Star {
+            constructor(x, y, isBg = false) {
+                this.x = x;
+                this.y = y;
+                this.targetX = x;
+                this.targetY = y;
+                this.ascending = false;
+                this.size = isBg ? Math.random() * 1.6 + 0.5 : Math.random() * 2.8 + 1.8;
+                this.alpha = isBg ? Math.random() * 0.65 + 0.25 : 1;
+                this.phase = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * 0.02 + 0.006;
+                this.color = isBg ? (Math.random() > 0.25 ? '#fef3c7' : '#bae6fd') : '#fde68a';
+            }
+            ascendTo(tx, ty) {
+                this.targetX = tx;
+                this.targetY = ty;
+                this.ascending = true;
+            }
+            update() {
+                this.phase += this.speed;
+                if (this.ascending) {
+                    this.x += (this.targetX - this.x) * 0.032;
+                    this.y += (this.targetY - this.y) * 0.032;
+                    if (Math.hypot(this.targetX - this.x, this.targetY - this.y) < 2) this.ascending = false;
+                }
+            }
+            draw(ctx) {
+                const a = Math.max(0.15, Math.min(1, this.alpha + Math.sin(this.phase) * 0.22));
+                ctx.save();
+                ctx.globalAlpha = a;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = this.size * 4;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Spark {
+            constructor(x, y, color = '#fde68a') {
+                this.x = x;
+                this.y = y;
+                const ang = Math.random() * Math.PI * 2;
+                const spd = Math.random() * 2.6 + 0.6;
+                this.vx = Math.cos(ang) * spd;
+                this.vy = Math.sin(ang) * spd - 0.85;
+                this.life = 1;
+                this.decay = Math.random() * 0.015 + 0.008;
+                this.size = Math.random() * 2.5 + 1;
+                this.color = color;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vx *= 0.97;
+                this.vy = this.vy * 0.97 - 0.02;
+                this.life -= this.decay;
+            }
+            draw(ctx) {
+                if (this.life <= 0) return;
+                ctx.save();
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // =====================================================
+        // 5. APPLICATION PRINCIPALE : @PSEUDO, MÉDIAS & WEBRTC
+        // =====================================================
+        class AubeInterieureApp {
+            constructor() {
+                this.canvas = document.getElementById('nightCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.sound = new SoundscapeEngine();
+                this.brain = new ExplorationBrainService();
+                this.sync = new ProfileAndRoomSyncEngine();
+
+                this.width = window.innerWidth;
+                this.height = window.innerHeight;
+                this.lanternX = this.width / 2;
+                this.lanternY = this.height * 0.12;
+
+                this.stars = [];
+                this.mists = [];
+                this.sparks = [];
+                this.trail = [];
+                this.pointerDown = false;
+                this.isWaitingAI = false;
+
+                this.universe = 'confession';
+                this.meterScore = 30;
+
+                // Univers 1
+                this.confessionSubMode = 'self';
+                this.selectedMood = this.sync.memory.dominantMood || 'Triste';
+                this.soulIndex = 0;
+                this.currentSoul = SOULS_PROFILES[0];
+
+                // Univers 2
+                this.seductionGender = this.sync.memory.seductionGender || 'male';
+                this.seductionMode = 'advice';
+                this.seductionScenario = SEDUCTION_SCENARIOS[0];
+
+                // Univers 3 : Salle Commune par @nom_utilisateur
+                this.peerHandle = this.sync.memory.lastPeerHandle || '';
+                this.activePairKey = '';
+                this.coupleStateId = 'complices';
+                this.communActiveSubTab = 'discussion';
+                this.selectedDateAmbiance = 'romantique';
+                this.gameQuestionIndex = 0;
+                this.coupleProjects = [
+                    { id: 1, title: "Appel vidéo & soirée confidences", done: false },
+                    { id: 2, title: "Partager nos musiques & souvenirs", done: true }
+                ];
+
+                // Enregistrement vocal / vidéo
+                this.mediaRecorder = null;
+                this.recordedChunks = [];
+                this.recordMode = 'audio';
+                this.recordInterval = null;
+                this.recordSeconds = 0;
+                this.recordStream = null;
+
+                // Appel WebRTC
+                this.pc = null;
+                this.localStream = null;
+                this.callActive = false;
+                this.callWithVideo = false;
+                this.isMuted = false;
+                this.isCameraOff = false;
+                this.callTimerInterval = null;
+                this.callSeconds = 0;
+                this.handledSignalId = '';
+
+                this.chatHistory = [];
+
+                this.resizeCanvas();
+                this.seedSkyAndMists();
+                this.buildEmojiBar();
+                this.buildMoodsAndBarometer();
+                this.buildDateAmbiancePills();
+                this.restoreProfileInputs();
+                this.bindAllEvents();
+                this.refreshCloudBadge();
+                this.sync.syncProfileToFirestore();
+            }
+
+            resizeCanvas() {
+                this.width = window.innerWidth;
+                this.height = window.innerHeight;
+                this.canvas.width = this.width;
+                this.canvas.height = this.height;
+                this.lanternX = this.width / 2;
+                this.lanternY = this.height * 0.12;
+            }
+
+            seedSkyAndMists() {
+                this.stars = [];
+                const bgCount = Math.min(130, Math.floor((this.width * this.height) / 9500));
+                for (let i = 0; i < bgCount; i++) {
+                    this.stars.push(new Star(Math.random() * this.width, Math.random() * (this.height * 0.62), true));
+                }
+                (this.sync.memory.releasedStars || []).forEach(() => {
+                    this.stars.push(new Star(Math.random() * this.width * 0.9 + this.width * 0.05, Math.random() * this.height * 0.3 + 24, false));
+                });
+                const labels = ['Douleur', 'Regrets', 'Peur', 'Tristesse', 'Solitude', 'Doute', 'Fatigue'];
+                this.mists = labels.map(lbl => new EmotionMist(this.width, this.height, lbl));
+            }
+
+            buildEmojiBar() {
+                const bar = document.getElementById('emojiQuickBar');
+                bar.innerHTML = '<span class="text-[10px] text-slate-400 shrink-0 mr-1">Emojis :</span>';
+                QUICK_EMOJIS.forEach(em => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'px-2 py-0.5 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/10 text-sm shrink-0 cursor-pointer';
+                    btn.textContent = em;
+                    btn.addEventListener('click', () => {
+                        const inp = document.getElementById('chatInput');
+                        inp.value = (inp.value || '') + em;
+                        inp.focus();
+                        this.sound.playChime(1.2);
+                    });
+                    bar.appendChild(btn);
+                });
+            }
+
+            buildMoodsAndBarometer() {
+                const moodBox = document.getElementById('moodSelector');
+                moodBox.innerHTML = '';
+                CONFESSION_MOODS.forEach(m => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.moodId = m.id;
+                    btn.className = `mood-pill px-2.5 py-1 rounded-full text-xs bg-white/5 border border-white/15 text-slate-200 whitespace-nowrap shrink-0 cursor-pointer ${this.selectedMood === m.id ? 'pill-active' : ''}`;
+                    btn.textContent = `${m.emoji} ${m.label}`;
+                    btn.addEventListener('click', () => {
+                        this.selectedMood = m.id;
+                        this.sync.memory.dominantMood = m.id;
+                        this.sync.saveMemory();
+                        document.querySelectorAll('.mood-pill').forEach(p => p.classList.toggle('pill-active', p.dataset.moodId === m.id));
+                        this.sound.playChime(0.95);
+                        this.emitSparks(this.lanternX, this.lanternY, 14);
+                        if (this.universe === 'confession' && this.confessionSubMode === 'self') this.setupConfession();
+                    });
+                    moodBox.appendChild(btn);
+                });
+
+                const barBox = document.getElementById('coupleMoodBar');
+                barBox.innerHTML = '';
+                COUPLE_STATES.forEach(st => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.coupleState = st.id;
+                    btn.className = `couple-emoji-btn px-2 py-1 rounded-full text-[11px] bg-white/5 border border-white/15 text-slate-200 whitespace-nowrap shrink-0 cursor-pointer ${this.coupleStateId === st.id ? 'pill-active' : ''}`;
+                    btn.textContent = `${st.emoji} ${st.label}`;
+                    btn.addEventListener('click', () => this.applyCoupleState(st.id, true, false));
+                    barBox.appendChild(btn);
+                });
+            }
+
+            buildDateAmbiancePills() {
+                const container = document.getElementById('dateAmbiancePills');
+                const ambiances = [
+                    { id: 'romantique', label: '🕯️ Romantique' },
+                    { id: 'budget', label: '🌿 Petit budget' },
+                    { id: 'maison', label: '🏠 À la maison' },
+                    { id: 'aventure', label: '🧭 Aventure' }
+                ];
+                container.innerHTML = '';
+                ambiances.forEach(amb => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.ambiance = amb.id;
+                    btn.className = `date-amb-btn px-2 py-0.5 rounded-full text-[10px] bg-white/5 border border-white/15 text-slate-200 cursor-pointer ${this.selectedDateAmbiance === amb.id ? 'pill-active' : ''}`;
+                    btn.textContent = amb.label;
+                    btn.addEventListener('click', () => {
+                        this.selectedDateAmbiance = amb.id;
+                        document.querySelectorAll('.date-amb-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.ambiance === amb.id));
+                        this.renderCommunDates();
+                    });
+                    container.appendChild(btn);
+                });
+            }
+
+            restoreProfileInputs() {
+                const m = this.sync.memory;
+                document.getElementById('welcomeNameInput').value = m.userName || '';
+                document.getElementById('welcomeHandleInput').value = m.handle || '@mon_profil';
+                document.getElementById('welcomeAvatarDisplay').textContent = m.avatar || '🌙';
+
+                document.getElementById('portalAvatarInput').value = m.avatar || '🌙';
+                document.getElementById('portalFirstNameInput').value = m.userName || '';
+                document.getElementById('portalMyHandleInput').value = m.handle || '@mon_profil';
+                document.getElementById('portalBioInput').value = m.bio || '';
+                if (this.peerHandle) {
+                    document.getElementById('portalTargetHandleInput').value = this.peerHandle;
+                }
+
+                document.getElementById('headerProfileEmoji').textContent = m.avatar || '👤';
+                document.getElementById('headerProfileHandle').textContent = m.handle || '@mon_profil';
+                this.renderKnownProfilesChips();
+                this.updateMemoryBadge();
+            }
+
+            renderKnownProfilesChips() {
+                const box = document.getElementById('knownProfilesChips');
+                if (!box) return;
+                box.innerHTML = '';
+                const list = (this.sync.memory.recentHandles || []).filter(h => h !== this.sync.memory.handle);
+                list.forEach(h => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'text-[11px] font-mono px-2.5 py-1 rounded-full bg-amber-400/15 hover:bg-amber-400/30 border border-amber-300/30 text-amber-100 cursor-pointer';
+                    chip.textContent = h;
+                    chip.addEventListener('click', () => {
+                        document.getElementById('portalTargetHandleInput').value = h;
+                    });
+                    box.appendChild(chip);
+                });
+            }
+
+            updateMemoryBadge() {
+                const count = (this.sync.memory.releasedStars?.length || 0) + (this.sync.memory.journalEntries?.length || 0);
+                document.getElementById('memoryCountBadge').textContent = String(count);
+            }
+
+            async refreshCloudBadge() {
+                const online = await this.sync.authReadyPromise;
+                const badge = document.getElementById('cloudNetworkBadge');
+                if (!badge) return;
+                if (online) {
+                    badge.textContent = "🟢 En ligne • @Pseudo partagé";
+                    badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40";
+                } else {
+                    badge.textContent = "🟠 Mode local + onglets";
+                    badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40";
+                }
+            }
+
+            saveProfileFromFields(nameVal, handleVal, avatarVal, bioVal) {
+                if (nameVal !== undefined) this.sync.memory.userName = nameVal.trim();
+                if (handleVal !== undefined) this.sync.memory.handle = this.sync.normalizeHandle(handleVal);
+                if (avatarVal !== undefined && avatarVal.trim()) this.sync.memory.avatar = avatarVal.trim();
+                if (bioVal !== undefined) this.sync.memory.bio = bioVal.trim();
+                this.sync.saveMemory();
+                this.restoreProfileInputs();
+            }
+
+            bindAllEvents() {
+                window.addEventListener('resize', () => {
+                    this.resizeCanvas();
+                    this.seedSkyAndMists();
+                });
+
+                // Profil sur l'accueil
+                const syncWelcomeProfile = () => {
+                    this.saveProfileFromFields(
+                        document.getElementById('welcomeNameInput').value,
+                        document.getElementById('welcomeHandleInput').value,
+                        undefined,
+                        undefined
+                    );
+                };
+                document.getElementById('welcomeNameInput').addEventListener('input', syncWelcomeProfile);
+                document.getElementById('welcomeHandleInput').addEventListener('change', syncWelcomeProfile);
+
+                // Sélection Univers
+                document.querySelectorAll('[data-select-universe]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        syncWelcomeProfile();
+                        this.openApp(btn.dataset.selectUniverse);
+                    });
+                });
+
+                document.getElementById('backHomeBtn').addEventListener('click', () => {
+                    const welcome = document.getElementById('welcomeOverlay');
+                    const ui = document.getElementById('uiLayer');
+                    ui.classList.add('opacity-0');
+                    welcome.style.display = 'flex';
+                    requestAnimationFrame(() => welcome.classList.remove('opacity-0', 'pointer-events-none'));
+                });
+
+                document.querySelectorAll('[data-nav-universe]').forEach(tab => {
+                    tab.addEventListener('click', () => this.switchUniverse(tab.dataset.navUniverse));
+                });
+
+                // Audio ambiance toggle
+                document.getElementById('audioToggleBtn').addEventListener('click', () => {
+                    const playing = this.sound.toggleMute();
+                    document.getElementById('iconSoundOn').classList.toggle('hidden', !playing);
+                    document.getElementById('iconSoundOff').classList.toggle('hidden', playing);
+                });
+
+                // Modale Profil @pseudo
+                const profileModal = document.getElementById('profileModal');
+                const openProfileModal = () => {
+                    const m = this.sync.memory;
+                    document.getElementById('modalAvatarInput').value = m.avatar || '🌙';
+                    document.getElementById('modalFirstNameInput').value = m.userName || '';
+                    document.getElementById('modalHandleInput').value = m.handle || '@mon_profil';
+                    document.getElementById('modalBioInput').value = m.bio || '';
+                    profileModal.classList.remove('hidden');
+                    profileModal.classList.add('flex');
+                    requestAnimationFrame(() => profileModal.classList.remove('opacity-0'));
+                };
+                const closeProfileModal = () => {
+                    profileModal.classList.add('opacity-0');
+                    setTimeout(() => { profileModal.classList.add('hidden'); profileModal.classList.remove('flex'); }, 250);
+                };
+                document.getElementById('openProfileModalBtn').addEventListener('click', openProfileModal);
+                document.getElementById('closeProfileModalBtn').addEventListener('click', closeProfileModal);
+                document.getElementById('saveProfileModalBtn').addEventListener('click', () => {
+                    this.saveProfileFromFields(
+                        document.getElementById('modalFirstNameInput').value,
+                        document.getElementById('modalHandleInput').value,
+                        document.getElementById('modalAvatarInput').value,
+                        document.getElementById('modalBioInput').value
+                    );
+                    closeProfileModal();
+                    this.sound.playChime(1.1);
+                });
+
+                // Modale Étoile
+                const releaseModal = document.getElementById('releaseModal');
+                const openRelease = () => {
+                    releaseModal.classList.remove('hidden');
+                    releaseModal.classList.add('flex');
+                    requestAnimationFrame(() => releaseModal.classList.remove('opacity-0'));
+                };
+                const closeRelease = () => {
+                    releaseModal.classList.add('opacity-0');
+                    setTimeout(() => { releaseModal.classList.add('hidden'); releaseModal.classList.remove('flex'); }, 250);
+                };
+                document.getElementById('openReleaseModalBtn').addEventListener('click', openRelease);
+                document.getElementById('closeReleaseModalBtn').addEventListener('click', closeRelease);
+                document.getElementById('cancelReleaseBtn').addEventListener('click', closeRelease);
+                document.getElementById('releaseForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const ta = document.getElementById('releaseTextarea');
+                    const thought = ta.value.trim();
+                    if (!thought) return;
+                    ta.value = '';
+                    closeRelease();
+                    this.sound.playReleaseChord();
+                    this.emitSparks(this.lanternX, this.lanternY, 34);
+                    for (let i = 0; i < 6; i++) {
+                        const s = new Star(this.lanternX + (Math.random() - 0.5) * 40, this.lanternY + 40, false);
+                        s.ascendTo(Math.random() * this.width * 0.9 + this.width * 0.05, Math.random() * this.height * 0.28 + 20);
+                        this.stars.push(s);
+                    }
+                    this.meterScore = Math.min(100, this.meterScore + 15);
+                    this.updateMeterUI();
+                    this.sync.addReleasedStar(thought);
+                    this.updateMemoryBadge();
+                    this.chatHistory.push({ role: 'user', text: `✨ Pensée libérée en étoile : « ${thought} »` });
+                    this.chatHistory.push({ role: 'model', text: `Ta pensée « ${thought} » brille désormais parmi les étoiles.` });
+                    this.renderMessages();
+                });
+
+                // Modale Mémoire
+                const memoryModal = document.getElementById('memoryModal');
+                const openMemory = () => {
+                    this.renderMemoryModalContent();
+                    memoryModal.classList.remove('hidden');
+                    memoryModal.classList.add('flex');
+                    requestAnimationFrame(() => memoryModal.classList.remove('opacity-0'));
+                };
+                const closeMemory = () => {
+                    memoryModal.classList.add('opacity-0');
+                    setTimeout(() => { memoryModal.classList.add('hidden'); memoryModal.classList.remove('flex'); }, 250);
+                };
+                document.getElementById('openMemoryModalBtn').addEventListener('click', openMemory);
+                document.getElementById('closeMemoryModalBtn').addEventListener('click', closeMemory);
+                document.getElementById('memoryNoteForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const inp = document.getElementById('memoryNoteInput');
+                    const note = inp.value.trim();
+                    if (!note) return;
+                    inp.value = '';
+                    this.sync.addJournalEntry('Favori & Note', 'Souvenir personnel', note);
+                    this.updateMemoryBadge();
+                    this.renderMemoryModalContent();
+                });
+                document.getElementById('exportMemoryBtn').addEventListener('click', () => {
+                    this.copyToClipboard(JSON.stringify(this.sync.memory, null, 2), () => {
+                        const fb = document.getElementById('memoryActionFeedback');
+                        fb.textContent = "✓ Carnet copié !";
+                        fb.classList.remove('hidden');
+                        setTimeout(() => fb.classList.add('hidden'), 2000);
+                    });
+                });
+                document.getElementById('clearMemoryBtn').addEventListener('click', () => {
+                    this.sync.clearMemory();
+                    this.restoreProfileInputs();
+                    this.renderMemoryModalContent();
+                });
+
+                // Univers 1
+                document.getElementById('subModeSelfBtn').addEventListener('click', () => {
+                    this.confessionSubMode = 'self';
+                    this.setupConfession();
+                });
+                document.getElementById('subModeGuardianBtn').addEventListener('click', () => {
+                    this.confessionSubMode = 'guardian';
+                    this.meterScore = 25;
+                    this.setupConfession();
+                });
+                document.getElementById('contextActionBtn').addEventListener('click', () => {
+                    if (this.universe === 'confession' && this.confessionSubMode === 'guardian') {
+                        this.soulIndex = (this.soulIndex + 1) % SOULS_PROFILES.length;
+                        this.currentSoul = SOULS_PROFILES[this.soulIndex];
+                        this.meterScore = 25;
+                        this.setupConfession();
+                    } else if (this.universe === 'seduction' && this.seductionMode === 'roleplay') {
+                        this.setupSeduction();
+                    }
+                });
+
+                // Univers 2
+                document.getElementById('genderMaleBtn').addEventListener('click', () => {
+                    this.seductionGender = 'male';
+                    this.sync.memory.seductionGender = 'male';
+                    this.sync.saveMemory();
+                    this.setupSeduction();
+                });
+                document.getElementById('genderFemaleBtn').addEventListener('click', () => {
+                    this.seductionGender = 'female';
+                    this.sync.memory.seductionGender = 'female';
+                    this.sync.saveMemory();
+                    this.setupSeduction();
+                });
+                document.getElementById('sedModeAdviceBtn').addEventListener('click', () => {
+                    this.seductionMode = 'advice';
+                    this.setupSeduction();
+                });
+                document.getElementById('sedModeRoleplayBtn').addEventListener('click', () => {
+                    this.seductionMode = 'roleplay';
+                    this.setupSeduction();
+                });
+
+                // Univers 3 : Portail @nom_utilisateur
+                document.getElementById('saveMyProfilePortalBtn').addEventListener('click', () => {
+                    this.saveProfileFromFields(
+                        document.getElementById('portalFirstNameInput').value,
+                        document.getElementById('portalMyHandleInput').value,
+                        document.getElementById('portalAvatarInput').value,
+                        document.getElementById('portalBioInput').value
+                    );
+                    const fb = document.getElementById('profileSaveFeedback');
+                    fb.textContent = `✓ Profil ${this.sync.memory.handle} enregistré !`;
+                    fb.classList.remove('hidden');
+                    setTimeout(() => fb.classList.add('hidden'), 2200);
+                    this.sound.playChime(1.1);
+                });
+
+                document.getElementById('openCommonRoomBtn').addEventListener('click', async () => {
+                    this.saveProfileFromFields(
+                        document.getElementById('portalFirstNameInput').value,
+                        document.getElementById('portalMyHandleInput').value,
+                        document.getElementById('portalAvatarInput').value,
+                        document.getElementById('portalBioInput').value
+                    );
+                    const targetRaw = document.getElementById('portalTargetHandleInput').value;
+                    const errEl = document.getElementById('portalErrorMessage');
+                    errEl.classList.add('hidden');
+
+                    const cleanTarget = this.sync.normalizeHandle(targetRaw);
+                    if (!targetRaw.trim() || cleanTarget === '@mon_profil') {
+                        errEl.textContent = "Saisis le @nom_utilisateur de ton partenaire ou ami (ex. @fallou_ctrl).";
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+                    await this.enterCommonRoom(this.sync.memory.handle, cleanTarget);
+                });
+
+                document.getElementById('quickDemoPairBtn').addEventListener('click', async () => {
+                    if (!this.sync.memory.handle || this.sync.memory.handle === '@mon_profil') {
+                        this.saveProfileFromFields(this.sync.memory.userName || 'Moi', '@moi', '🌙', 'En ligne');
+                    }
+                    await this.enterCommonRoom(this.sync.memory.handle, '@partenaire');
+                });
+
+                document.getElementById('switchPeerBtn').addEventListener('click', () => {
+                    this.hangupCall(false);
+                    this.sync.unsubscribeRoom();
+                    this.activePairKey = '';
+                    this.setupCommun();
+                });
+
+                // Sous-onglets Espace Commun
+                document.querySelectorAll('[data-commun-tab]').forEach(btn => {
+                    btn.addEventListener('click', () => this.switchCommunSubTab(btn.dataset.communTab));
+                });
+
+                document.getElementById('nextGameQuestionBtn').addEventListener('click', () => {
+                    this.gameQuestionIndex = (this.gameQuestionIndex + 1) % COUPLE_GAME_QUESTIONS.length;
+                    this.renderGameQuestion();
+                    this.pushCommunState();
+                });
+                document.getElementById('sendGameAnswerBtn').addEventListener('click', () => {
+                    const q = COUPLE_GAME_QUESTIONS[this.gameQuestionIndex];
+                    this.switchCommunSubTab('discussion');
+                    this.sendMessage(`🎲 ${q}`, false);
+                });
+
+                const addProj = () => {
+                    const inp = document.getElementById('newCommunProjectInput');
+                    const title = inp.value.trim();
+                    if (!title) return;
+                    inp.value = '';
+                    this.coupleProjects.push({ id: Date.now(), title, done: false });
+                    this.renderCommunProjects();
+                    this.pushCommunState();
+                };
+                document.getElementById('addCommunProjectBtn').addEventListener('click', addProj);
+                document.getElementById('newCommunProjectInput').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); addProj(); }
+                });
+
+                document.getElementById('resolveConflictQuickBtn').addEventListener('click', () => {
+                    this.switchCommunSubTab('discussion');
+                    this.sendMessage("Nous voulons apaiser nos tensions et retrouver de la douceur entre nous.", true);
+                });
+
+                // Appels Vocal & Vidéo WebRTC
+                document.getElementById('startAudioCallBtn').addEventListener('click', () => this.startCall(false));
+                document.getElementById('startVideoCallBtn').addEventListener('click', () => this.startCall(true));
+                document.getElementById('hangupCallBtn').addEventListener('click', () => this.hangupCall(true));
+                document.getElementById('toggleMuteBtn').addEventListener('click', () => this.toggleMute());
+                document.getElementById('toggleCameraBtn').addEventListener('click', () => this.toggleCamera());
+                document.getElementById('simulateRemoteConnectBtn').addEventListener('click', () => {
+                    document.getElementById('callStatusLabel').textContent = `En ligne avec ${this.peerHandle}`;
+                    document.getElementById('remoteCallSub').textContent = "Flux audio/vidéo connecté (aperçu)";
+                });
+
+                // Emojis, Vocaux & Vidéos
+                document.getElementById('toggleEmojiBarBtn').addEventListener('click', () => {
+                    document.getElementById('emojiQuickBar').classList.toggle('hidden');
+                });
+                document.getElementById('voiceRecordBtn').addEventListener('click', () => this.startMediaRecording('audio'));
+                document.getElementById('videoCaptureBtn').addEventListener('click', () => {
+                    document.getElementById('videoFileInput').click();
+                });
+                document.getElementById('videoFileInput').addEventListener('change', (e) => {
+                    const file = e.target.files?.[0];
+                    if (file) this.handleMediaFileSelected(file);
+                    e.target.value = '';
+                });
+                document.getElementById('cancelRecordBtn').addEventListener('click', () => this.stopMediaRecording(false));
+                document.getElementById('stopAndSendRecordBtn').addEventListener('click', () => this.stopMediaRecording(true));
+
+                // Envoi texte
+                const chatForm = document.getElementById('chatForm');
+                const chatInput = document.getElementById('chatInput');
+                chatInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        chatForm.dispatchEvent(new Event('submit'));
+                    }
+                });
+                chatForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const txt = chatInput.value.trim();
+                    if (!txt || this.isWaitingAI) return;
+                    chatInput.value = '';
+                    this.sendMessage(txt, false);
+                });
+
+                // Canvas brumes
+                const handleCanvasInteract = (x, y) => {
+                    this.trail.push({ x, y, life: 1 });
+                    for (let i = this.mists.length - 1; i >= 0; i--) {
+                        const m = this.mists[i];
+                        if (Math.hypot(x - m.x, y - m.y) < m.radius) {
+                            this.emitSparks(m.x, m.y, 18);
+                            const s = new Star(m.x, m.y, false);
+                            s.ascendTo(Math.random() * this.width * 0.9 + this.width * 0.05, Math.random() * this.height * 0.28 + 20);
+                            this.stars.push(s);
+                            this.mists.splice(i, 1);
+                            this.sound.playChime(1.15);
+                            this.meterScore = Math.min(100, this.meterScore + 6);
+                            this.updateMeterUI();
+                        }
+                    }
+                };
+                this.canvas.addEventListener('mousedown', (e) => { this.pointerDown = true; handleCanvasInteract(e.clientX, e.clientY); });
+                window.addEventListener('mouseup', () => { this.pointerDown = false; });
+                this.canvas.addEventListener('mousemove', (e) => { if (this.pointerDown) handleCanvasInteract(e.clientX, e.clientY); });
+                this.canvas.addEventListener('touchstart', (e) => {
+                    for (let i = 0; i < e.touches.length; i++) handleCanvasInteract(e.touches[i].clientX, e.touches[i].clientY);
+                }, { passive: true });
+            }
+
+            copyToClipboard(text, cb) {
+                if (!text) return;
+                const el = document.createElement('input');
+                el.value = text;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                if (cb) cb();
+            }
+
+            openApp(universeKey) {
+                const welcome = document.getElementById('welcomeOverlay');
+                const ui = document.getElementById('uiLayer');
+                welcome.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => { welcome.style.display = 'none'; }, 450);
+                ui.classList.remove('opacity-0');
+
+                const playing = this.sound.ensurePlaying();
+                document.getElementById('iconSoundOn').classList.toggle('hidden', !playing);
+                document.getElementById('iconSoundOff').classList.toggle('hidden', playing);
+
+                this.switchUniverse(universeKey);
+            }
+
+            switchUniverse(universeKey) {
+                if (this.universe === 'commun' && universeKey !== 'commun') {
+                    this.hangupCall(false);
+                }
+                this.universe = universeKey;
+                document.querySelectorAll('[data-nav-universe]').forEach(t => {
+                    t.classList.toggle('pill-active', t.dataset.navUniverse === universeKey);
+                });
+
+                document.getElementById('confessionControls').classList.toggle('hidden', universeKey !== 'confession');
+                document.getElementById('seductionControls').classList.toggle('hidden', universeKey !== 'seduction');
+                document.getElementById('communControls').classList.toggle('hidden', universeKey !== 'commun');
+
+                this.sound.playChime(1.04);
+                this.emitSparks(this.lanternX, this.lanternY, 18);
+
+                if (universeKey === 'confession') this.setupConfession();
+                else if (universeKey === 'seduction') this.setupSeduction();
+                else this.setupCommun();
+            }
+
+            setupConfession() {
+                document.getElementById('handlePortal').classList.add('hidden');
+                document.getElementById('activeRoomBanner').classList.add('hidden');
+                document.getElementById('callStagePanel').classList.add('hidden');
+                document.getElementById('emojiQuickBar').classList.add('hidden');
+                document.getElementById('chatMessages').classList.remove('hidden');
+                document.getElementById('quickSuggestions').classList.remove('hidden');
+                document.getElementById('chatForm').classList.remove('hidden');
+
+                document.getElementById('subModeSelfBtn').classList.toggle('pill-active', this.confessionSubMode === 'self');
+                document.getElementById('subModeGuardianBtn').classList.toggle('pill-active', this.confessionSubMode === 'guardian');
+
+                const ctxBtn = document.getElementById('contextActionBtn');
+                const greet = this.sync.memory.userName ? ` ${this.sync.memory.userName}` : "";
+
+                if (this.confessionSubMode === 'self') {
+                    ctxBtn.classList.add('hidden');
+                    document.getElementById('meterLabel').textContent = 'Apaisement';
+                    document.getElementById('activeTitle').textContent = "L'Esprit de la Lanterne";
+                    document.getElementById('activeBadge').textContent = `Humeur • ${this.selectedMood}`;
+                    document.getElementById('chatInput').placeholder = "Confie ton cœur ou pose tes questions...";
+                    this.chatHistory = [{
+                        role: 'model',
+                        senderName: "L'Aube Intérieure",
+                        text: `Je suis là${greet}. Avec ton humeur « ${this.selectedMood} », confie-moi ce que tu traverses : je t'écoute avec bienveillance et te propose des solutions douces.`
+                    }];
+                    this.renderSuggestions([
+                        "J'ai le cœur lourd et je me sens seul(e) cette nuit.",
+                        "Je regrette une erreur et j'ai besoin de paix intérieure.",
+                        "J'ai peur de l'avenir, aide-moi à me rassurer."
+                    ]);
+                } else {
+                    ctxBtn.classList.remove('hidden');
+                    ctxBtn.textContent = "Autre âme ↻";
+                    document.getElementById('meterLabel').textContent = 'Clarté';
+                    document.getElementById('activeTitle').textContent = this.currentSoul.name;
+                    document.getElementById('activeBadge').textContent = this.currentSoul.emotion;
+                    document.getElementById('chatInput').placeholder = `Écris un mot doux pour réconforter ${this.currentSoul.name}...`;
+                    this.chatHistory = [{ role: 'model', senderName: this.currentSoul.name, text: this.currentSoul.opening }];
+                    this.renderSuggestions(this.currentSoul.suggestions);
+                }
+
+                this.updateMeterUI();
+                this.renderMessages();
+            }
+
+            setupSeduction() {
+                document.getElementById('handlePortal').classList.add('hidden');
+                document.getElementById('activeRoomBanner').classList.add('hidden');
+                document.getElementById('callStagePanel').classList.add('hidden');
+                document.getElementById('emojiQuickBar').classList.add('hidden');
+                document.getElementById('contextActionBtn').classList.add('hidden');
+                document.getElementById('chatMessages').classList.remove('hidden');
+                document.getElementById('quickSuggestions').classList.remove('hidden');
+                document.getElementById('chatForm').classList.remove('hidden');
+
+                document.getElementById('genderMaleBtn').classList.toggle('pill-active', this.seductionGender === 'male');
+                document.getElementById('genderFemaleBtn').classList.toggle('pill-active', this.seductionGender === 'female');
+                document.getElementById('sedModeAdviceBtn').classList.toggle('pill-active', this.seductionMode === 'advice');
+                document.getElementById('sedModeRoleplayBtn').classList.toggle('pill-active', this.seductionMode === 'roleplay');
+
+                document.getElementById('meterLabel').textContent = 'Charme';
+                const guideContainer = document.getElementById('seductionGuideCards');
+                const scenarioBar = document.getElementById('seductionScenarioBar');
+
+                if (this.seductionMode === 'advice') {
+                    guideContainer.classList.remove('hidden');
+                    scenarioBar.classList.add('hidden');
+                    guideContainer.innerHTML = '';
+
+                    SEDUCTION_GUIDES[this.seductionGender].forEach(g => {
+                        const card = document.createElement('div');
+                        card.className = 'suggestion-pill rounded-2xl p-2.5 flex flex-col justify-between space-y-1.5';
+                        card.innerHTML = `
+                            <div>
+                                <div class="text-xs font-semibold text-amber-100">${g.title}</div>
+                                <p class="text-[11px] text-slate-300/90 leading-snug mt-0.5">${g.summary}</p>
+                            </div>
+                            <button type="button" class="test-guide-btn self-start text-[10px] px-2.5 py-0.5 rounded-full bg-rose-400/20 hover:bg-rose-400/35 border border-rose-300/40 text-rose-100 cursor-pointer">
+                                Tester en situation ✦
+                            </button>
+                        `;
+                        card.querySelector('.test-guide-btn').addEventListener('click', () => this.sendMessage(g.testPrompt, false));
+                        guideContainer.appendChild(card);
+                    });
+
+                    document.getElementById('activeTitle').textContent = this.seductionGender === 'male' ? "Guide Homme • Aborder & Dire" : "Guide Femme • Charmer & Attirer";
+                    document.getElementById('activeBadge').textContent = "Conseils & Règles";
+                    this.chatHistory = [{
+                        role: 'model',
+                        senderName: "Coach Charme",
+                        text: "Clique sur une carte pour tester en situation, ou passe en « 🎭 Jeu de rôle » pour t'entraîner."
+                    }];
+                    this.renderSuggestions(["Comment aborder naturellement ?", "Comment déclarer ses sentiments avec justesse ?"]);
+                } else {
+                    guideContainer.classList.add('hidden');
+                    scenarioBar.classList.remove('hidden');
+                    const scenList = document.getElementById('seductionScenarioList');
+                    scenList.innerHTML = '';
+                    SEDUCTION_SCENARIOS.forEach(sc => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = `px-2.5 py-1 rounded-full text-[11px] bg-white/5 border border-white/15 text-slate-200 whitespace-nowrap cursor-pointer ${this.seductionScenario.id === sc.id ? 'pill-active' : ''}`;
+                        b.textContent = sc.label;
+                        b.addEventListener('click', () => { this.seductionScenario = sc; this.setupSeduction(); });
+                        scenList.appendChild(b);
+                    });
+
+                    const ctxBtn = document.getElementById('contextActionBtn');
+                    ctxBtn.classList.remove('hidden');
+                    ctxBtn.textContent = "Réinitialiser ↻";
+                    document.getElementById('activeTitle').textContent = `Jeu de Rôle • ${this.seductionScenario.label}`;
+                    document.getElementById('activeBadge').textContent = "Note /10 & Réponse";
+                    this.chatHistory = [{
+                        role: 'model',
+                        senderName: "Coach Jeu de Rôle",
+                        text: `Scénario : ${this.seductionScenario.desc}\n\nÉcris ta première approche pour recevoir une note sur 10, l'analyse, la formulation idéale et la réponse en scène.`
+                    }];
+                    this.renderSuggestions(["Bonsoir, j'ai beaucoup aimé ton sourire et j'aimerais faire ta connaissance."]);
+                }
+
+                this.updateMeterUI();
+                this.renderMessages();
+            }
+
+            async setupCommun() {
+                document.getElementById('contextActionBtn').classList.add('hidden');
+                document.getElementById('meterLabel').textContent = 'Connexion';
+                document.getElementById('activeTitle').textContent = "Espace Commun @Pseudo";
+                this.restoreProfileInputs();
+                await this.refreshCloudBadge();
+
+                if (!this.activePairKey) {
+                    document.getElementById('activeBadge').textContent = "@nom_utilisateur";
+                    document.getElementById('handlePortal').classList.remove('hidden');
+                    document.getElementById('activeRoomBanner').classList.add('hidden');
+                    document.getElementById('callStagePanel').classList.add('hidden');
+                    document.getElementById('communControls').classList.add('hidden');
+                    document.getElementById('emojiQuickBar').classList.add('hidden');
+                    document.getElementById('chatMessages').classList.add('hidden');
+                    document.getElementById('quickSuggestions').classList.add('hidden');
+                    document.getElementById('chatForm').classList.add('hidden');
+                } else {
+                    await this.enterCommonRoom(this.sync.memory.handle, this.peerHandle);
+                }
+            }
+
+            async enterCommonRoom(rawMe, rawPeer) {
+                const me = this.sync.normalizeHandle(rawMe);
+                const peer = this.sync.normalizeHandle(rawPeer);
+                this.sync.memory.handle = me;
+                this.sync.memory.lastPeerHandle = peer;
+                this.sync.addRecentHandle(peer);
+                this.sync.saveMemory();
+                this.restoreProfileInputs();
+
+                this.peerHandle = peer;
+                const { pairKey, room, cloudSynced } = await this.sync.openOrCreateRoom(me, peer, this.sync.memory);
+                this.activePairKey = pairKey;
+                this.coupleStateId = room.coupleStateId || 'complices';
+                this.meterScore = typeof room.meterScore === 'number' ? room.meterScore : 84;
+                if (Array.isArray(room.coupleProjects)) this.coupleProjects = room.coupleProjects;
+                if (typeof room.gameQuestionIndex === 'number') this.gameQuestionIndex = room.gameQuestionIndex;
+                this.chatHistory = Array.isArray(room.chatHistory) ? room.chatHistory : [];
+
+                await this.sync.subscribeToRoom(pairKey, (remote) => {
+                    if (this.universe !== 'commun' || this.activePairKey !== pairKey) return;
+                    if (remote.coupleStateId && remote.coupleStateId !== this.coupleStateId) {
+                        this.applyCoupleState(remote.coupleStateId, false, true);
+                    }
+                    if (Array.isArray(remote.coupleProjects)) {
+                        this.coupleProjects = remote.coupleProjects;
+                        this.renderCommunProjects();
+                    }
+                    if (typeof remote.gameQuestionIndex === 'number') {
+                        this.gameQuestionIndex = remote.gameQuestionIndex;
+                        this.renderGameQuestion();
+                    }
+                    if (Array.isArray(remote.chatHistory) && remote.chatHistory.length !== this.chatHistory.length) {
+                        this.chatHistory = remote.chatHistory;
+                        this.renderMessages();
+                        this.sound.playChime(1.12);
+                    }
+                    if (remote.callSignal && remote.callSignal.from !== this.sync.memory.handle && remote.callSignal.id !== this.handledSignalId) {
+                        this.handleIncomingCallSignal(remote.callSignal);
+                    }
+                });
+
+                document.getElementById('activeTitle').textContent = `Salle Commune`;
+                document.getElementById('activeBadge').textContent = cloudSynced ? "En direct • Cloud" : "Synchronisé";
+                document.getElementById('activeRoomPairLabel').textContent = `${me} ↔ ${peer}`;
+
+                const peerProfile = await this.sync.fetchProfile(peer);
+                document.getElementById('remotePresenceTag').textContent = `${peerProfile.avatar || '✨'} ${peerProfile.userName || peer}`;
+                document.getElementById('remoteCallAvatar').textContent = peerProfile.avatar || '✨';
+                document.getElementById('remoteCallName').textContent = `${peerProfile.userName || peer} (${peer})`;
+                document.getElementById('localCallAvatar').textContent = this.sync.memory.avatar || '🌙';
+                document.getElementById('localCallName').textContent = `${this.sync.memory.userName || 'Moi'} (${me})`;
+
+                document.getElementById('handlePortal').classList.add('hidden');
+                document.getElementById('activeRoomBanner').classList.remove('hidden');
+                document.getElementById('communControls').classList.remove('hidden');
+                document.getElementById('emojiQuickBar').classList.remove('hidden');
+                document.getElementById('chatMessages').classList.remove('hidden');
+                document.getElementById('quickSuggestions').classList.remove('hidden');
+                document.getElementById('chatForm').classList.remove('hidden');
+                document.getElementById('chatInput').placeholder = `Écris à ${peer} (texte, emoji, 🎤 vocal, 🎬 vidéo)...`;
+
+                this.switchCommunSubTab('discussion');
+                this.applyCoupleState(this.coupleStateId, false, true);
+                this.renderMessages();
+                this.renderSuggestions([
+                    "Coucou ! Prêt(e) pour un appel vocal ou vidéo ?",
+                    "Donne-nous un sujet de discussion ou un conseil.",
+                    "Partageons une belle idée de moment à deux ✨"
+                ]);
+
+                this.sound.playReleaseChord();
+                this.emitSparks(this.lanternX, this.lanternY, 24);
+            }
+
+            switchCommunSubTab(tabKey) {
+                this.communActiveSubTab = tabKey;
+                document.querySelectorAll('[data-commun-tab]').forEach(b => {
+                    b.classList.toggle('pill-active', b.dataset.communTab === tabKey);
+                });
+                document.getElementById('communDatesPanel').classList.toggle('hidden', tabKey !== 'dates');
+                document.getElementById('communMiniGamePanel').classList.toggle('hidden', tabKey !== 'games');
+                document.getElementById('communProjectsPanel').classList.toggle('hidden', tabKey !== 'projects');
+
+                if (tabKey === 'dates') this.renderCommunDates();
+                if (tabKey === 'games') this.renderGameQuestion();
+                if (tabKey === 'projects') this.renderCommunProjects();
+            }
+
+            renderCommunDates() {
+                const list = document.getElementById('communDatesList');
+                list.innerHTML = '';
+                const ideas = COUPLE_DATES_BY_AMBIANCE[this.selectedDateAmbiance] || COUPLE_DATES_BY_AMBIANCE.romantique;
+                ideas.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-900/75 border border-amber-300/20 rounded-xl p-2.5 flex flex-col justify-between space-y-1.5';
+                    card.innerHTML = `
+                        <div>
+                            <div class="text-xs font-semibold text-amber-100">${item.title}</div>
+                            <p class="text-[11px] text-slate-300/85 leading-snug mt-0.5">${item.desc}</p>
+                        </div>
+                        <button type="button" class="add-date-btn self-start text-[10px] px-2.5 py-0.5 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/35 text-amber-100 cursor-pointer">
+                            + Ajouter aux projets
+                        </button>
+                    `;
+                    card.querySelector('.add-date-btn').addEventListener('click', (e) => {
+                        this.coupleProjects.push({ id: Date.now(), title: `Moment : ${item.title}`, done: false });
+                        this.pushCommunState();
+                        this.sound.playChime(1.15);
+                        e.target.textContent = "✓ Ajouté";
+                        setTimeout(() => { e.target.textContent = "+ Ajouter aux projets"; }, 1600);
+                    });
+                    list.appendChild(card);
+                });
+            }
+
+            renderGameQuestion() {
+                document.getElementById('communGameQuestionText').textContent = COUPLE_GAME_QUESTIONS[this.gameQuestionIndex];
+                const turnWho = this.gameQuestionIndex % 2 === 0 ? this.sync.memory.handle : this.peerHandle;
+                document.getElementById('gameTurnIndicator').textContent = `Tour de ${turnWho}`;
+            }
+
+            renderCommunProjects() {
+                const list = document.getElementById('communProjectsList');
+                list.innerHTML = '';
+                const doneCount = this.coupleProjects.filter(p => p.done).length;
+                document.getElementById('projectsProgressBadge').textContent = `${doneCount}/${this.coupleProjects.length} accomplis`;
+
+                this.coupleProjects.forEach((proj, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-2 bg-slate-900/75 px-3 py-1.5 rounded-xl text-xs border border-white/5';
+                    const left = document.createElement('button');
+                    left.type = 'button';
+                    left.className = `flex items-center gap-2 text-left cursor-pointer flex-grow ${proj.done ? 'line-through text-slate-400' : 'text-amber-100'}`;
+                    left.innerHTML = `<span class="text-amber-300">${proj.done ? '☑' : '☐'}</span><span>${proj.title}</span>`;
+                    left.addEventListener('click', () => {
+                        proj.done = !proj.done;
+                        this.renderCommunProjects();
+                        this.pushCommunState();
+                    });
+
+                    const del = document.createElement('button');
+                    del.type = 'button';
+                    del.className = 'text-slate-400 hover:text-rose-300 px-1.5 cursor-pointer';
+                    del.textContent = '✕';
+                    del.addEventListener('click', () => {
+                        this.coupleProjects.splice(idx, 1);
+                        this.renderCommunProjects();
+                        this.pushCommunState();
+                    });
+
+                    row.appendChild(left);
+                    row.appendChild(del);
+                    list.appendChild(row);
+                });
+            }
+
+            pushCommunState() {
+                if (!this.activePairKey) return;
+                this.sync.pushRoomFields(this.activePairKey, {
+                    coupleStateId: this.coupleStateId,
+                    meterScore: this.meterScore,
+                    coupleProjects: this.coupleProjects,
+                    gameQuestionIndex: this.gameQuestionIndex
+                });
+            }
+
+            applyCoupleState(stateId, triggerAI, skipPush = false) {
+                this.coupleStateId = stateId;
+                const obj = COUPLE_STATES.find(s => s.id === stateId) || COUPLE_STATES[1];
+                this.meterScore = obj.score;
+                this.updateMeterUI();
+
+                document.querySelectorAll('.couple-emoji-btn').forEach(btn => {
+                    btn.classList.toggle('pill-active', btn.dataset.coupleState === stateId);
+                });
+
+                const alertBox = document.getElementById('coupleTensionAlert');
+                if (obj.tension) {
+                    alertBox.classList.remove('hidden');
+                    document.getElementById('coupleTensionText').textContent = stateId === 'rupture'
+                        ? "💔 Lien fragilisé : prenons un instant d'écoute douce."
+                        : "🌧️ Tensions détectées : ralentissons et privilégions la douceur.";
+                } else {
+                    alertBox.classList.add('hidden');
+                }
+
+                if (!skipPush) this.pushCommunState();
+                if (triggerAI && !this.isWaitingAI) this.triggerExplorationBrain(true);
+            }
+
+            // =================================================
+            // ENREGISTREMENT VOCAL & ENVOI VIDÉO / AUDIO
+            // =================================================
+            async startMediaRecording(mode) {
+                if (this.mediaRecorder && this.mediaRecorder.state === 'recording') return;
+                this.recordMode = mode;
+                this.recordedChunks = [];
+                this.recordSeconds = 0;
+
+                try {
+                    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                        throw new Error("MediaDevices indisponible");
+                    }
+                    const constraints = mode === 'video'
+                        ? { audio: true, video: { width: { ideal: 640 }, height: { ideal: 360 } } }
+                        : { audio: true };
+
+                    this.recordStream = await navigator.mediaDevices.getUserMedia(constraints);
+                    this.mediaRecorder = new MediaRecorder(this.recordStream);
+                    this.mediaRecorder.ondataavailable = (ev) => {
+                        if (ev.data && ev.data.size > 0) this.recordedChunks.push(ev.data);
+                    };
+                    this.mediaRecorder.onstop = () => {
+                        const shouldSend = this.pendingSendRecord;
+                        this.pendingSendRecord = false;
+                        if (this.recordStream) {
+                            this.recordStream.getTracks().forEach(t => t.stop());
+                            this.recordStream = null;
+                        }
+                        if (!shouldSend || this.recordedChunks.length === 0) return;
+
+                        const mimeType = mode === 'video' ? 'video/webm' : 'audio/webm';
+                        const blob = new Blob(this.recordedChunks, { type: mimeType });
+                        this.deliverMediaBlob(blob, mode);
+                    };
+
+                    this.pendingSendRecord = false;
+                    this.mediaRecorder.start();
+
+                    document.getElementById('mediaRecorderBar').classList.remove('hidden');
+                    document.getElementById('recorderStatusText').textContent = mode === 'video'
+                        ? "Enregistrement vidéo en cours..."
+                        : "Enregistrement vocal en cours...";
+                    document.getElementById('recorderTimerText').textContent = "00:00";
+
+                    this.recordInterval = setInterval(() => {
+                        this.recordSeconds += 1;
+                        const mm = String(Math.floor(this.recordSeconds / 60)).padStart(2, '0');
+                        const ss = String(this.recordSeconds % 60).padStart(2, '0');
+                        document.getElementById('recorderTimerText').textContent = `${mm}:${ss}`;
+                        if (this.recordSeconds >= 25) {
+                            this.stopMediaRecording(true);
+                        }
+                    }, 1000);
+                } catch (err) {
+                    // Repli gracieux si micro/caméra refusé : permet de choisir un fichier ou envoyer un vocal simulé
+                    document.getElementById('videoFileInput').click();
+                }
+            }
+
+            stopMediaRecording(sendAfterStop) {
+                clearInterval(this.recordInterval);
+                this.recordInterval = null;
+                document.getElementById('mediaRecorderBar').classList.add('hidden');
+                this.pendingSendRecord = sendAfterStop;
+                if (this.mediaRecorder && this.mediaRecorder.state === 'recording') {
+                    this.mediaRecorder.stop();
+                }
+            }
+
+            handleMediaFileSelected(file) {
+                const isVideo = file.type.startsWith('video/');
+                const kind = isVideo ? 'video' : 'audio';
+                this.deliverMediaBlob(file, kind, file.name);
+            }
+
+            deliverMediaBlob(blob, kind, fileName = '') {
+                const reader = new FileReader();
+                reader.onload = async () => {
+                    const dataUrl = reader.result;
+                    const approxBytes = typeof dataUrl === 'string' ? dataUrl.length * 0.75 : blob.size;
+                    const tooLargeForFirestore = approxBytes > 780000;
+
+                    if (tooLargeForFirestore) {
+                        const objectUrl = URL.createObjectURL(blob);
+                        await this.sendMediaMessage(kind, objectUrl, `Fichier ${fileName || kind} (${Math.round(blob.size / 1024)} Ko) — lecture locale`, true);
+                        return;
+                    }
+
+                    await this.sendMediaMessage(kind, dataUrl, fileName || (kind === 'video' ? 'Message vidéo' : 'Message vocal'), false);
+                };
+                reader.readAsDataURL(blob);
+            }
+
+            async sendMediaMessage(mediaKind, mediaData, caption, isLocalOnly) {
+                const nowTime = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                const me = this.sync.memory.handle || '@mon_profil';
+                const senderName = this.sync.memory.userName || me;
+
+                const msg = {
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    role: 'user',
+                    senderHandle: me,
+                    senderName,
+                    mediaKind,
+                    mediaData,
+                    text: caption,
+                    reactions: [],
+                    time: nowTime
+                };
+
+                this.chatHistory.push(msg);
+                this.renderMessages();
+                this.sound.playChime(1.1);
+
+                if (this.universe === 'commun' && this.activePairKey && !isLocalOnly) {
+                    await this.sync.appendMessageToRoom(this.activePairKey, msg);
+                }
+            }
+
+            // =================================================
+            // APPELS VOCAUX & VIDÉO WEBRTC + SIGNALISATION SALLE
+            // =================================================
+            getRtcConfig() {
+                return {
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' },
+                        { urls: 'stun:stun1.l.google.com:19302' }
+                    ]
+                };
+            }
+
+            async startCall(withVideo, incomingSignal = null) {
+                this.callWithVideo = incomingSignal ? Boolean(incomingSignal.withVideo) : Boolean(withVideo);
+                this.callActive = true;
+                this.isMuted = false;
+                this.isCameraOff = !this.callWithVideo;
+
+                document.getElementById('callStagePanel').classList.remove('hidden');
+                document.getElementById('callModeBadge').textContent = this.callWithVideo ? "Appel Vidéo WebRTC" : "Appel Vocal WebRTC";
+                document.getElementById('callStatusLabel').textContent = incomingSignal
+                    ? `Appel entrant de ${incomingSignal.from}...`
+                    : `Appel en cours avec ${this.peerHandle}...`;
+
+                const localVid = document.getElementById('localVideoEl');
+                const localPh = document.getElementById('localAudioPlaceholder');
+                const remoteVid = document.getElementById('remoteVideoEl');
+
+                try {
+                    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                        this.localStream = await navigator.mediaDevices.getUserMedia({
+                            audio: true,
+                            video: this.callWithVideo ? { width: { ideal: 640 }, height: { ideal: 360 } } : false
+                        });
+                        if (this.callWithVideo) {
+                            localVid.srcObject = this.localStream;
+                            localVid.classList.remove('hidden');
+                            localPh.classList.add('hidden');
+                        } else {
+                            localVid.classList.add('hidden');
+                            localPh.classList.remove('hidden');
+                        }
+                    }
+                } catch (err) {
+                    localVid.classList.add('hidden');
+                    localPh.classList.remove('hidden');
+                    document.getElementById('remoteCallSub').textContent = "Caméra/micro indisponibles : mode vocal/aperçu actif";
+                }
+
+                try {
+                    this.pc = new RTCPeerConnection(this.getRtcConfig());
+                    if (this.localStream) {
+                        this.localStream.getTracks().forEach(track => this.pc.addTrack(track, this.localStream));
+                    }
+                    this.pc.ontrack = (event) => {
+                        if (event.streams && event.streams[0]) {
+                            remoteVid.srcObject = event.streams[0];
+                            if (this.callWithVideo) {
+                                remoteVid.classList.remove('hidden');
+                                document.getElementById('remoteAudioPlaceholder').classList.add('hidden');
+                            }
+                            document.getElementById('callStatusLabel').textContent = `Connecté avec ${this.peerHandle}`;
+                        }
+                    };
+
+                    if (!incomingSignal && this.activePairKey) {
+                        const offer = await this.pc.createOffer();
+                        await this.pc.setLocalDescription(offer);
+                        const signalId = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+                        this.handledSignalId = signalId;
+                        await this.sync.pushRoomFields(this.activePairKey, {
+                            callSignal: {
+                                id: signalId,
+                                type: 'offer',
+                                from: this.sync.memory.handle,
+                                to: this.peerHandle,
+                                withVideo: this.callWithVideo,
+                                sdp: offer
+                            }
+                        });
+                    } else if (incomingSignal && incomingSignal.type === 'offer' && incomingSignal.sdp && this.activePairKey) {
+                        this.handledSignalId = incomingSignal.id;
+                        await this.pc.setRemoteDescription(new RTCSessionDescription(incomingSignal.sdp));
+                        const answer = await this.pc.createAnswer();
+                        await this.pc.setLocalDescription(answer);
+                        const ansId = `${Date.now()}-ans`;
+                        this.handledSignalId = ansId;
+                        await this.sync.pushRoomFields(this.activePairKey, {
+                            callSignal: {
+                                id: ansId,
+                                type: 'answer',
+                                from: this.sync.memory.handle,
+                                to: incomingSignal.from,
+                                withVideo: this.callWithVideo,
+                                sdp: answer
+                            }
+                        });
+                    }
+                } catch (e) {}
+
+                this.callSeconds = 0;
+                clearInterval(this.callTimerInterval);
+                this.callTimerInterval = setInterval(() => {
+                    this.callSeconds += 1;
+                    const mm = String(Math.floor(this.callSeconds / 60)).padStart(2, '0');
+                    const ss = String(this.callSeconds % 60).padStart(2, '0');
+                    document.getElementById('callTimerLabel').textContent = `${mm}:${ss}`;
+                }, 1000);
+            }
+
+            async handleIncomingCallSignal(sig) {
+                if (sig.type === 'offer') {
+                    await this.startCall(sig.withVideo, sig);
+                } else if (sig.type === 'answer' && this.pc && sig.sdp) {
+                    this.handledSignalId = sig.id;
+                    try {
+                        await this.pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
+                        document.getElementById('callStatusLabel').textContent = `Connecté avec ${this.peerHandle}`;
+                    } catch (e) {}
+                } else if (sig.type === 'hangup') {
+                    this.handledSignalId = sig.id;
+                    this.hangupCall(false);
+                }
+            }
+
+            toggleMute() {
+                this.isMuted = !this.isMuted;
+                if (this.localStream) {
+                    this.localStream.getAudioTracks().forEach(t => { t.enabled = !this.isMuted; });
+                }
+                document.getElementById('toggleMuteBtn').textContent = this.isMuted ? "🔇 Micro OFF" : "🎙️ Micro ON";
+            }
+
+            toggleCamera() {
+                this.isCameraOff = !this.isCameraOff;
+                if (this.localStream) {
+                    this.localStream.getVideoTracks().forEach(t => { t.enabled = !this.isCameraOff; });
+                }
+                const localVid = document.getElementById('localVideoEl');
+                const localPh = document.getElementById('localAudioPlaceholder');
+                if (!this.isCameraOff && this.localStream && this.localStream.getVideoTracks().length > 0) {
+                    localVid.classList.remove('hidden');
+                    localPh.classList.add('hidden');
+                } else {
+                    localVid.classList.add('hidden');
+                    localPh.classList.remove('hidden');
+                }
+                document.getElementById('toggleCameraBtn').textContent = this.isCameraOff ? "🚫 Caméra OFF" : "📷 Caméra ON";
+            }
+
+            hangupCall(notifyPeer = true) {
+                clearInterval(this.callTimerInterval);
+                this.callTimerInterval = null;
+                this.callActive = false;
+
+                if (this.pc) {
+                    try { this.pc.close(); } catch (e) {}
+                    this.pc = null;
+                }
+                if (this.localStream) {
+                    this.localStream.getTracks().forEach(t => t.stop());
+                    this.localStream = null;
+                }
+
+                document.getElementById('localVideoEl').srcObject = null;
+                document.getElementById('remoteVideoEl').srcObject = null;
+                document.getElementById('localVideoEl').classList.add('hidden');
+                document.getElementById('remoteVideoEl').classList.add('hidden');
+                document.getElementById('localAudioPlaceholder').classList.remove('hidden');
+                document.getElementById('remoteAudioPlaceholder').classList.remove('hidden');
+                document.getElementById('callStagePanel').classList.add('hidden');
+
+                if (notifyPeer && this.activePairKey) {
+                    const id = `${Date.now()}-hangup`;
+                    this.handledSignalId = id;
+                    this.sync.pushRoomFields(this.activePairKey, {
+                        callSignal: { id, type: 'hangup', from: this.sync.memory.handle }
+                    });
+                }
+            }
+
+            // =================================================
+            // RENDU DES MESSAGES, RÉACTIONS EMOJI & ENVOI
+            // =================================================
+            renderMessages() {
+                const box = document.getElementById('chatMessages');
+                box.innerHTML = '';
+                const myHandle = this.sync.memory.handle || '@mon_profil';
+
+                this.chatHistory.forEach((m, msgIdx) => {
+                    const isAI = m.role === 'model';
+                    const isMine = !isAI && (!m.senderHandle || m.senderHandle === myHandle);
+                    const wrap = document.createElement('div');
+                    wrap.className = isMine ? 'flex flex-col items-end space-y-1' : 'flex flex-col items-start space-y-1';
+
+                    if (!isAI) {
+                        const header = document.createElement('span');
+                        header.className = `text-[10px] px-1 ${isMine ? 'text-amber-200' : 'text-rose-200'}`;
+                        header.textContent = `${m.senderHandle || (isMine ? myHandle : this.peerHandle)} ${m.time ? '• ' + m.time : ''}`;
+                        wrap.appendChild(header);
+
+                        const b = document.createElement('div');
+                        b.className = `${isMine ? 'msg-bubble-mine text-amber-50' : 'msg-bubble-other text-rose-50'} max-w-[88%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed space-y-2`;
+
+                        if (m.mediaKind === 'audio' && m.mediaData) {
+                            const aud = document.createElement('audio');
+                            aud.controls = true;
+                            aud.src = m.mediaData;
+                            aud.className = 'w-56 max-w-full h-8';
+                            b.appendChild(aud);
+                        } else if (m.mediaKind === 'video' && m.mediaData) {
+                            const vid = document.createElement('video');
+                            vid.controls = true;
+                            vid.playsInline = true;
+                            vid.src = m.mediaData;
+                            vid.className = 'w-64 max-w-full rounded-xl max-h-48 bg-black';
+                            b.appendChild(vid);
+                        }
+
+                        if (m.text) {
+                            const txt = document.createElement('div');
+                            txt.textContent = m.text;
+                            b.appendChild(txt);
+                        }
+                        wrap.appendChild(b);
+                    } else {
+                        if (m.coachAnalysis && m.coachAnalysis.trim() !== '') {
+                            const c = document.createElement('div');
+                            c.className = 'coach-feedback-box max-w-[94%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm text-rose-100 leading-relaxed whitespace-pre-line';
+                            c.textContent = m.coachAnalysis;
+                            wrap.appendChild(c);
+                        }
+
+                        const lbl = document.createElement('span');
+                        lbl.className = 'text-[10px] uppercase tracking-wider text-slate-400 px-1';
+                        lbl.textContent = `✨ ${m.senderName || "L'Aube Intérieure"} ${m.time ? '• ' + m.time : ''}`;
+                        wrap.appendChild(lbl);
+
+                        const b = document.createElement('div');
+                        b.className = 'msg-bubble-ai max-w-[92%] px-4 py-3 rounded-2xl font-poetic text-base sm:text-lg text-slate-100 leading-relaxed whitespace-pre-line';
+                        b.textContent = m.text;
+                        wrap.appendChild(b);
+                    }
+
+                    // Barre de réactions emoji rapides sous chaque message
+                    const reactRow = document.createElement('div');
+                    reactRow.className = 'flex items-center gap-1 px-1';
+                    const reactions = Array.isArray(m.reactions) ? m.reactions : [];
+                    if (reactions.length > 0) {
+                        const pill = document.createElement('span');
+                        pill.className = 'text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-amber-100';
+                        pill.textContent = reactions.join(' ');
+                        reactRow.appendChild(pill);
+                    }
+                    ['❤️', '😂', '✨'].forEach(em => {
+                        const rBtn = document.createElement('button');
+                        rBtn.type = 'button';
+                        rBtn.className = 'text-[11px] opacity-60 hover:opacity-100 cursor-pointer px-1';
+                        rBtn.textContent = em;
+                        rBtn.title = `Réagir avec ${em}`;
+                        rBtn.addEventListener('click', () => {
+                            const currentList = Array.isArray(this.chatHistory[msgIdx].reactions) ? this.chatHistory[msgIdx].reactions : [];
+                            this.chatHistory[msgIdx].reactions = [...currentList.slice(-5), em];
+                            this.renderMessages();
+                            if (this.universe === 'commun' && this.activePairKey) {
+                                this.sync.pushRoomFields(this.activePairKey, { chatHistory: this.chatHistory });
+                            }
+                        });
+                        reactRow.appendChild(rBtn);
+                    });
+                    wrap.appendChild(reactRow);
+
+                    box.appendChild(wrap);
+                });
+
+                if (this.isWaitingAI) {
+                    const tw = document.createElement('div');
+                    tw.className = 'flex justify-start';
+                    tw.innerHTML = `<div class="msg-bubble-ai px-4 py-3 rounded-2xl flex items-center space-x-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-200 typing-dot"></span><span class="w-1.5 h-1.5 rounded-full bg-amber-200 typing-dot"></span><span class="w-1.5 h-1.5 rounded-full bg-amber-200 typing-dot"></span></div>`;
+                    box.appendChild(tw);
+                }
+
+                box.scrollTop = box.scrollHeight;
+            }
+
+            renderSuggestions(list) {
+                const container = document.getElementById('quickSuggestions');
+                container.innerHTML = '';
+                (list || []).forEach(txt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'suggestion-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs text-amber-100/95 whitespace-nowrap shrink-0 cursor-pointer';
+                    btn.textContent = `✦ ${txt}`;
+                    btn.addEventListener('click', () => {
+                        if (!this.isWaitingAI) this.sendMessage(txt, false);
+                    });
+                    container.appendChild(btn);
+                });
+            }
+
+            async sendMessage(text, forceAIInCommun = false) {
+                const nowTime = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                const isCommun = this.universe === 'commun';
+                const senderHandle = isCommun ? (this.sync.memory.handle || '@mon_profil') : '';
+                const senderName = this.sync.memory.userName || senderHandle;
+
+                const newMsg = {
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    role: 'user',
+                    text,
+                    senderHandle,
+                    senderName,
+                    reactions: [],
+                    time: nowTime
+                };
+
+                this.chatHistory.push(newMsg);
+                this.sound.playChime(1.0);
+                this.renderMessages();
+                this.emitSparks(this.lanternX, this.lanternY, 16);
+
+                if (isCommun) {
+                    const hasTension = /fâch|disput|colère|tension|éloign|rupture|marre|froid|bless|conflit/i.test(text);
+                    if (hasTension) this.applyCoupleState('tensions', false, true);
+                    await this.sync.appendMessageToRoom(this.activePairKey, newMsg, {
+                        coupleStateId: this.coupleStateId,
+                        meterScore: this.meterScore
+                    });
+
+                    const needsAI = forceAIInCommun || /fâch|disput|colère|tension|rupture|conseil|idée|sortie|discussion|projet|guide|aide/i.test(text);
+                    if (!needsAI) return;
+                }
+
+                await this.triggerExplorationBrain(false);
+            }
+
+            async triggerExplorationBrain() {
+                this.isWaitingAI = true;
+                this.renderMessages();
+
+                const res = await this.brain.explore({
+                    universe: this.universe,
+                    confessionSubMode: this.confessionSubMode,
+                    selectedMood: this.selectedMood,
+                    currentSoul: this.currentSoul,
+                    seductionGender: this.seductionGender,
+                    seductionMode: this.seductionMode,
+                    seductionScenario: this.seductionScenario,
+                    coupleStateId: this.coupleStateId,
+                    chatHistory: this.chatHistory,
+                    userName: this.sync.memory.userName,
+                    userHandle: this.sync.memory.handle,
+                    peerHandle: this.peerHandle
+                });
+
+                this.isWaitingAI = false;
+                const nowTime = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+                const aiMsg = {
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    role: 'model',
+                    senderHandle: '@aube_ia',
+                    senderName: this.universe === 'commun' ? 'Aube IA' : "L'Aube Intérieure",
+                    text: res.reply,
+                    coachAnalysis: res.coachAnalysis || "",
+                    reactions: [],
+                    time: nowTime
+                };
+
+                this.chatHistory.push(aiMsg);
+
+                const cat = this.universe === 'confession' ? 'Confession' : (this.universe === 'seduction' ? 'Charme' : 'Espace @Pseudo');
+                this.sync.addJournalEntry(cat, this.selectedMood || this.peerHandle || this.universe, res.reply.slice(0, 170));
+                this.updateMemoryBadge();
+
+                if (this.universe === 'commun' && this.activePairKey) {
+                    if (res.detectedCoupleState && COUPLE_STATES.some(s => s.id === res.detectedCoupleState)) {
+                        this.applyCoupleState(res.detectedCoupleState, false, true);
+                    }
+                    await this.sync.appendMessageToRoom(this.activePairKey, aiMsg, {
+                        coupleStateId: this.coupleStateId,
+                        meterScore: this.meterScore
+                    });
+                } else {
+                    const delta = typeof res.progressDelta === 'number' ? res.progressDelta : 18;
+                    this.meterScore = Math.max(10, Math.min(100, this.meterScore + delta));
+                    this.updateMeterUI();
+                }
+
+                this.renderMessages();
+                this.renderSuggestions(res.suggestions || []);
+                this.sound.playChime(1.06);
+                this.emitSparks(this.lanternX, this.lanternY, 22);
+            }
+
+            renderMemoryModalContent() {
+                const mem = this.sync.memory;
+                document.getElementById('memoryProfileSummary').innerHTML = `
+                    <div class="glass-panel rounded-2xl p-2.5">
+                        <div class="text-[10px] text-slate-400">Mon @pseudo</div>
+                        <div class="font-mono font-medium text-amber-200 truncate">${mem.handle || '@mon_profil'}</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-2.5">
+                        <div class="text-[10px] text-slate-400">Prénom</div>
+                        <div class="font-medium text-amber-100 truncate">${mem.userName || 'Non défini'}</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-2.5">
+                        <div class="text-[10px] text-slate-400">Dernier contact</div>
+                        <div class="font-mono font-medium text-rose-200 truncate">${mem.lastPeerHandle || 'Aucun'}</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-2.5">
+                        <div class="text-[10px] text-slate-400">Étoiles libérées</div>
+                        <div class="font-medium text-amber-100">✨ ${mem.releasedStars?.length || 0}</div>
+                    </div>
+                `;
+
+                const starsList = document.getElementById('memoryStarsList');
+                starsList.innerHTML = (!mem.releasedStars || mem.releasedStars.length === 0)
+                    ? `<p class="text-slate-400 italic">Aucune étoile libérée pour l'instant.</p>`
+                    : mem.releasedStars.map(s => `
+                        <div class="bg-slate-900/65 border border-amber-300/20 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                            <span class="text-amber-100">✨ « ${s.thought} »</span>
+                            <span class="text-[10px] text-slate-400 shrink-0">${s.date}</span>
+                        </div>
+                    `).join('');
+
+                const journalList = document.getElementById('memoryJournalList');
+                journalList.innerHTML = (!mem.journalEntries || mem.journalEntries.length === 0)
+                    ? `<p class="text-slate-400 italic">Ton carnet enregistrera tes échanges, conseils et favoris.</p>`
+                    : mem.journalEntries.map(j => `
+                        <div class="bg-slate-900/65 border border-white/10 rounded-xl p-2.5 space-y-1">
+                            <div class="flex items-center justify-between text-[10px] text-amber-300/90">
+                                <span>${j.category} • ${j.title}</span>
+                                <span class="text-slate-400">${j.date} ${j.time}</span>
+                            </div>
+                            <p class="text-slate-200 leading-relaxed">${j.content}</p>
+                        </div>
+                    `).join('');
+            }
+
+            updateMeterUI() {
+                const bar = document.getElementById('meterBar');
+                const pct = document.getElementById('meterPercent');
+                const dot = document.getElementById('statusDot');
+                bar.style.width = `${this.meterScore}%`;
+                pct.textContent = `${this.meterScore}%`;
+
+                if (this.universe === 'seduction') {
+                    bar.style.backgroundColor = '#f472b6';
+                    dot.style.backgroundColor = '#f472b6';
+                } else if (this.universe === 'commun' && this.meterScore <= 40) {
+                    bar.style.backgroundColor = '#fb7185';
+                    dot.style.backgroundColor = '#fb7185';
+                } else {
+                    bar.style.backgroundColor = '#fde68a';
+                    dot.style.backgroundColor = '#fde68a';
+                }
+            }
+
+            emitSparks(x, y, count = 20) {
+                for (let i = 0; i < count; i++) {
+                    const col = this.universe === 'seduction'
+                        ? (i % 2 === 0 ? '#f9a8d4' : '#fde68a')
+                        : (i % 2 === 0 ? '#fde68a' : '#fdba74');
+                    this.sparks.push(new Spark(x, y, col));
+                }
+            }
+
+            drawScene(now) {
+                const ratio = this.meterScore / 100;
+                const grad = this.ctx.createLinearGradient(0, 0, 0, this.height);
+                if (this.universe === 'seduction') {
+                    grad.addColorStop(0, '#090b18');
+                    grad.addColorStop(0.55, '#1d1630');
+                    grad.addColorStop(1, `rgb(${Math.round(36 + ratio * 55)}, ${Math.round(20 + ratio * 24)}, ${Math.round(48 + ratio * 30)})`);
+                } else {
+                    grad.addColorStop(0, '#060913');
+                    grad.addColorStop(0.55, '#0f172a');
+                    grad.addColorStop(1, `rgb(${Math.round(20 + ratio * 75)}, ${Math.round(28 + ratio * 52)}, ${Math.round(52 + ratio * 24)})`);
+                }
+                this.ctx.fillStyle = grad;
+                this.ctx.fillRect(0, 0, this.width, this.height);
+
+                for (let i = 0; i < this.stars.length; i++) {
+                    this.stars[i].update();
+                    this.stars[i].draw(this.ctx);
+                }
+
+                for (let i = 0; i < this.mists.length; i++) {
+                    this.mists[i].update(this.width, this.height);
+                    this.mists[i].draw(this.ctx);
+                }
+
+                const pulse = Math.sin(now * 0.0022) * 5;
+                if (this.universe === 'commun') {
+                    const orbit = Math.sin(now * 0.0025) * 14;
+                    const fx1 = this.lanternX - orbit;
+                    const fx2 = this.lanternX + orbit;
+                    const radius = 115 + pulse + ratio * 55;
+
+                    const h1 = this.ctx.createRadialGradient(fx1, this.lanternY, 3, fx1, this.lanternY, radius);
+                    h1.addColorStop(0, 'rgba(253, 230, 138, 0.36)');
+                    h1.addColorStop(1, 'rgba(253, 230, 138, 0)');
+                    this.ctx.fillStyle = h1;
+                    this.ctx.beginPath();
+                    this.ctx.arc(fx1, this.lanternY, radius, 0, Math.PI * 2);
+                    this.ctx.fill();
+
+                    const h2 = this.ctx.createRadialGradient(fx2, this.lanternY, 3, fx2, this.lanternY, radius);
+                    h2.addColorStop(0, 'rgba(244, 114, 182, 0.34)');
+                    h2.addColorStop(1, 'rgba(244, 114, 182, 0)');
+                    this.ctx.fillStyle = h2;
+                    this.ctx.beginPath();
+                    this.ctx.arc(fx2, this.lanternY, radius, 0, Math.PI * 2);
+                    this.ctx.fill();
+
+                    this.ctx.fillStyle = '#fef3c7';
+                    this.ctx.beginPath();
+                    this.ctx.arc(fx1, this.lanternY, 4.8, 0, Math.PI * 2);
+                    this.ctx.fill();
+
+                    this.ctx.fillStyle = '#fbcfe8';
+                    this.ctx.beginPath();
+                    this.ctx.arc(fx2, this.lanternY, 4.8, 0, Math.PI * 2);
+                    this.ctx.fill();
+                } else {
+                    const radius = 125 + pulse + ratio * 65;
+                    const halo = this.ctx.createRadialGradient(this.lanternX, this.lanternY, 4, this.lanternX, this.lanternY, radius);
+                    halo.addColorStop(0, this.universe === 'seduction' ? 'rgba(244, 114, 182, 0.34)' : 'rgba(253, 230, 138, 0.36)');
+                    halo.addColorStop(0.5, 'rgba(245, 158, 11, 0.14)');
+                    halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                    this.ctx.fillStyle = halo;
+                    this.ctx.beginPath();
+                    this.ctx.arc(this.lanternX, this.lanternY, radius, 0, Math.PI * 2);
+                    this.ctx.fill();
+
+                    this.ctx.fillStyle = '#fffbeb';
+                    this.ctx.beginPath();
+                    this.ctx.arc(this.lanternX, this.lanternY, 5.5 + Math.sin(now * 0.004) * 0.8, 0, Math.PI * 2);
+                    this.ctx.fill();
+                }
+
+                for (let i = this.sparks.length - 1; i >= 0; i--) {
+                    this.sparks[i].update();
+                    if (this.sparks[i].life <= 0) this.sparks.splice(i, 1);
+                    else this.sparks[i].draw(this.ctx);
+                }
+
+                for (let i = this.trail.length - 1; i >= 0; i--) {
+                    const p = this.trail[i];
+                    p.life -= 0.045;
+                    if (p.life <= 0) { this.trail.splice(i, 1); continue; }
+                    this.ctx.save();
+                    this.ctx.globalAlpha = p.life * 0.6;
+                    this.ctx.fillStyle = '#fde68a';
+                    this.ctx.beginPath();
+                    this.ctx.arc(p.x, p.y, p.life * 4, 0, Math.PI * 2);
+                    this.ctx.fill();
+                    this.ctx.restore();
+                }
+
+                requestAnimationFrame((t) => this.drawScene(t));
+            }
+        }
+
+        window.onload = function() {
+            const app = new AubeInterieureApp();
+            requestAnimationFrame((t) => app.drawScene(t));
+        };
+    </script>
+</body>
+</html>
